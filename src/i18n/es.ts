@@ -30,6 +30,7 @@ export const es = {
     { name: 'Café Costura', sector: 'Gastronomía', kind: 'Sistema de gestión para cafetería', desc: 'Ventas, stock y pedidos en un mismo lugar, para que el equipo atienda sin planillas sueltas.', tags: ['Punto de venta', 'Stock', 'Reportes'] },
     { name: 'Sistema de Parking', sector: 'Movilidad', kind: 'Control de estacionamiento', desc: 'Registro de ingresos y salidas, tarifas por tiempo y cierre de caja diario.', tags: ['Ingresos y salidas', 'Tarifas', 'Caja diaria'] },
     { name: 'Federación Uruguaya de Canotaje', sector: 'Deporte', kind: 'Sistema de gestión federativa', desc: 'Padrón de atletas y clubes, licencias y competencias, administrados desde un solo sistema.', tags: ['Atletas y clubes', 'Licencias', 'Competencias'] },
+    { name: 'Fabbro Solutions', sector: 'Negocios', kind: 'Sitio web institucional', desc: 'Una página web donde Fabbro publica sus resultados y se da a conocer.', tags: ['Resultados', 'Presencia online', 'Sitio web'] },
   ],
   aboutEyebrow: 'Nosotros',
   about: 'Diseñamos sistemas de gestión a medida e implementamos inteligencia artificial en empresas.',

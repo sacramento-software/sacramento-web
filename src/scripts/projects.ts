@@ -64,7 +64,7 @@ function goProject(i: number): void {
   const m = metrics();
   if (!m) return;
   const top = m.r.top + window.scrollY;
-  const p = (i + 0.3) / 2.6;
+  const p = (i + 0.3) / (n - 1 + 0.6);
   window.scrollTo({ top: top + Math.min(1, p) * m.total + (i === 0 ? 1 : 0), behavior: reduce ? 'auto' : 'smooth' });
 }
 

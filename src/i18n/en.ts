@@ -31,6 +31,7 @@ export const en: Copy = {
     { name: 'Café Costura', sector: 'Hospitality', kind: 'Management system for a café', desc: 'Sales, stock and orders in one place, so the team serves customers without loose spreadsheets.', tags: ['Point of sale', 'Stock', 'Reports'] },
     { name: 'Parking System', sector: 'Mobility', kind: 'Parking control', desc: 'Entry and exit logging, time-based rates and daily cash closing.', tags: ['Entries and exits', 'Rates', 'Daily cash'] },
     { name: 'Uruguayan Canoe Federation', sector: 'Sports', kind: 'Federation management system', desc: 'Athlete and club registry, licenses and competitions, managed from a single system.', tags: ['Athletes and clubs', 'Licenses', 'Competitions'] },
+    { name: 'Fabbro Solutions', sector: 'Business', kind: 'Corporate website', desc: 'A website where Fabbro publishes its results and makes itself known.', tags: ['Results', 'Online presence', 'Website'] },
   ],
   aboutEyebrow: 'About us',
   about: 'We design custom management systems and implement artificial intelligence in companies.',
