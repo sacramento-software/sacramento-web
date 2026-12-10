@@ -1,0 +1,42 @@
+---
+// Intro animada (solo primera visita). Está oculta salvo que el <head> active html.intro-on. La anima scripts/intro.ts.
+import { Image } from 'astro:assets';
+import mark from '../assets/logo-mark.png';
+import { getCopy, type Lang } from '../i18n';
+
+const t = getCopy(Astro.props.lang as Lang);
+---
+<div class="intro" data-intro>
+  <div class="beam" data-intro-beam>
+    <div class="beam-shape"></div>
+  </div>
+  <div class="center">
+    <div class="mark" data-intro-mark>
+      <div class="halo"></div>
+      <Image src={mark} alt="" width={340} height={875} format="webp" loading="eager" />
+      <div class="glow" data-intro-glow></div>
+    </div>
+    <div class="word" data-intro-word>
+      <span class="w1">SACRAMENTO</span>
+      <span class="w2"><span class="rule"></span>SOFTWARE<span class="rule"></span></span>
+    </div>
+  </div>
+  <button type="button" class="skip" data-intro-skip>{t.skip}</button>
+</div>
+
+<style>
+  .intro{display:none;position:fixed;inset:0;z-index:200;background:var(--surface-page);overflow:hidden;cursor:pointer}
+  :global(html.intro-on) .intro{display:block}
+  .beam{position:absolute;left:0;top:0;width:10px;height:10px;opacity:0;pointer-events:none;filter:blur(6px)}
+  .beam-shape{position:absolute;inset:0;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,50% 50%,0 100%);background:linear-gradient(90deg,rgba(201,176,138,0) 0%,rgba(201,176,138,.7) 47%,rgba(201,176,138,.7) 53%,rgba(201,176,138,0) 100%)}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;pointer-events:none}
+  .mark{position:relative;height:min(44vh,380px);aspect-ratio:340/875;opacity:0}
+  .mark :global(img){position:relative;height:100%;width:100%;display:block}
+  .halo{position:absolute;left:51%;top:30.5%;width:300%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(223,206,178,.28) 0%,rgba(223,206,178,0) 60%);opacity:var(--ss-halo,0)}
+  .glow{position:absolute;left:51%;top:30.5%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.75) 16%,rgba(223,206,178,0) 58%);opacity:0}
+  .word{opacity:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .w1{font:700 24px/1 var(--font-display);letter-spacing:.32em;padding-left:.32em;color:var(--fg-1)}
+  .w2{display:flex;align-items:center;gap:14px;font:600 11px/1 var(--font-display);letter-spacing:.5em;padding-left:.5em;color:var(--fg-accent)}
+  .rule{width:32px;height:1px;background:currentColor}
+  .skip{position:absolute;right:28px;bottom:24px;padding:0;border:0;background:none;cursor:pointer;font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:var(--fg-3)}
+</style>

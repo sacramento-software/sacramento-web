@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/logo-mark.png';
+import Button from './ui/Button.astro';
+import { getCopy, type Lang } from '../i18n';
+
+const t = getCopy(Astro.props.lang as Lang);
+const words = t.heroTitle.split(' ');
+---
+<section id="inicio" class="hero" data-hero aria-labelledby="hero-title">
+  <div class="sand-band"></div>
+  <div class="ss-hero-beam" data-hero-beam>
+    <div class="beam-shape"></div>
+  </div>
+  <div class="grid">
+    <div class="text" data-hero-text>
+      <span class="eyebrow-h" style="--i:0">{t.heroEyebrow}</span>
+      <h1 id="hero-title" style="--i:1">
+        {words.map((w) => (
+          <span data-word class="word">{w}<span data-lit aria-hidden="true" class="lit">{w}</span></span>
+        ))}
+      </h1>
+      <p class="slogan" style="--i:2"><span class="dash"></span>{t.slogan}</p>
+      <p class="lead" style="--i:3">{t.heroLead}</p>
+      <div class="ctas" style="--i:4">
+        <Button variant="primary" size="lg" href="#proyectos" iconRight="arrow-right">{t.heroCta1}</Button>
+        <Button variant="secondary" size="lg" href="#contacto">{t.heroCta2}</Button>
+      </div>
+    </div>
+    <div class="ss-hero-tower">
+      <div class="tower" data-hero-tower>
+        <div class="halo"></div>
+        <Image src={mark} alt={t.heroImgAlt} width={340} height={875} format="webp" loading="eager" fetchpriority="high" />
+        <div class="lamp" data-hero-lamp></div>
+        <div class="glow" data-hero-glow></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero{position:relative;min-height:100vh;padding-top:72px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+  .sand-band{position:absolute;left:0;right:0;bottom:0;height:16vh;background:var(--surface-sand);border-top:1px solid var(--border-default);transition:background-color .4s}
+  .ss-hero-beam{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:100% 50%;pointer-events:none;z-index:1;filter:blur(5px)}
+  .beam-shape{position:absolute;inset:0;clip-path:polygon(0 0,100% 49.4%,100% 50.6%,0 100%);background:linear-gradient(270deg,var(--ss-beam,rgba(201,176,138,.62)) 0%,rgba(223,206,178,0) 100%)}
+  .grid{position:relative;z-index:2;flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px 16vh;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:end}
+  .text{align-self:center;padding:56px 0;display:flex;flex-direction:column;align-items:flex-start}
+  .eyebrow-h{font:600 12px/1.4 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)}
+  h1{margin:22px 0 0;font:600 clamp(38px,6.2vw,88px)/1.04 var(--font-display);letter-spacing:-0.02em;color:var(--fg-1);display:flex;flex-wrap:wrap;column-gap:.24em;text-wrap:initial}
+  .word{position:relative;display:inline-block}
+  .lit{position:absolute;left:0;top:0;color:var(--ss-lit,#286473);text-shadow:0 0 30px rgba(223,206,178,.95),0 0 3px rgba(223,206,178,.7);opacity:0;pointer-events:none;white-space:nowrap}
+  .slogan{margin:30px 0 0;display:flex;align-items:center;gap:14px;font:500 clamp(18px,1.7vw,22px)/1.3 var(--font-display);color:var(--fg-1)}
+  .dash{width:40px;height:2px;flex:none;background:var(--gold-500)}
+  .lead{margin:18px 0 0;max-width:470px;font:400 18px/1.6 var(--font-body);color:var(--fg-2);text-wrap:pretty}
+  .ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+  .ss-hero-tower{display:flex;justify-content:flex-end;padding-right:6%}
+  .tower{position:relative;height:clamp(320px,66vh,680px);aspect-ratio:340/875}
+  .tower :global(img){position:relative;height:100%;width:100%;display:block}
+  .halo{position:absolute;left:51%;top:30.5%;width:320%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(223,206,178,.24) 0%,rgba(223,206,178,0) 60%);opacity:var(--ss-halo,0);transition:opacity .4s;pointer-events:none}
+  .lamp{position:absolute;left:51%;top:30.5%;width:0;height:0}
+  .glow{position:absolute;left:51%;top:30.5%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.7) 16%,rgba(223,206,178,0) 58%);pointer-events:none}
+
+  /* En móvil el hero va sin faro: solo texto y botones */
+  @media (max-width:639px){.ss-hero-tower,.ss-hero-beam{display:none}}
+
+  /* Entrada del hero (de heroEntrance): arranca cuando termina la intro, o al cargar si no hay intro */
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes rise-tower{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  :global(html:not(.intro-on)) .text > *{animation:rise 900ms cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(80ms + var(--i) * 90ms)}
+  :global(html:not(.intro-on)) .tower{animation:rise-tower 1100ms cubic-bezier(.16,1,.3,1) backwards}
+</style>
