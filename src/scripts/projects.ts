@@ -8,6 +8,10 @@ const stage = section?.querySelector<HTMLElement>('[data-stage]') ?? null;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const n = layers.length;
 let activeIdx = 0;
+// Solo se recalcula cuando hubo scroll o resize (antes del primer frame se fuerza uno)
+let dirty = true;
+window.addEventListener('scroll', () => { dirty = true; }, { passive: true });
+window.addEventListener('resize', () => { dirty = true; });
 
 function metrics() {
   if (!section) return null;
@@ -29,6 +33,8 @@ function setActive(idx: number): void {
 }
 
 export function projectsFrame(): void {
+  if (!dirty) return;
+  dirty = false;
   const m = metrics();
   if (!m || m.r.top > window.innerHeight || m.r.bottom < 0) return;
   const pos = Math.max(0, Math.min(n - 1, m.p * (n - 1 + 0.6) - 0.3));

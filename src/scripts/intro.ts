@@ -1,4 +1,6 @@
 // Intro animada de la primera visita: puerto 1:1 de introFrame/finishIntro de design/index.html.
+import { setStyle, n3 } from './dom';
+
 const root = document.documentElement;
 const q = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
 
@@ -32,24 +34,29 @@ export function initIntro(onFinish: () => void): boolean {
   return true;
 }
 
+/** true mientras la intro tapa el hero por completo (antes de la revelación final): no hace falta animar el faro */
+export function introCovering(now: number): boolean {
+  return !finished && now - t0 < 2300;
+}
+
 export function introFrame(now: number): void {
   if (finished || !overlay || !mark || !glow || !word || !beam) return;
   const t = now - t0;
   const m = easeOut(clamp01(t / 600));
-  mark.style.opacity = String(m);
-  mark.style.transform = `translateY(${(1 - m) * 18}px)`;
+  setStyle(mark, 'opacity', n3(m));
+  setStyle(mark, 'transform', `translateY(${n3((1 - m) * 18, 2)}px)`);
   const g = clamp01((t - 450) / 600);
   const flick = t < 950 ? (Math.sin(t * 0.07) > 0.2 ? 1 : 0.45) : 1;
-  glow.style.opacity = String(g * flick);
-  word.style.opacity = String(easeOut(clamp01((t - 700) / 600)));
+  setStyle(glow, 'opacity', n3(g * flick));
+  setStyle(word, 'opacity', n3(easeOut(clamp01((t - 700) / 600))));
   const r = mark.getBoundingClientRect();
   const lx = r.left + r.width * 0.51, ly = r.top + r.height * 0.305;
   const R = Math.hypot(window.innerWidth, window.innerHeight);
   const H = 2 * R * Math.tan((5 * Math.PI) / 180);
-  beam.style.width = 2 * R + 'px'; beam.style.height = H + 'px';
-  beam.style.left = lx - R + 'px'; beam.style.top = ly - H / 2 + 'px';
-  beam.style.opacity = String(clamp01((t - 1000) / 260));
-  beam.style.transform = `rotate(${-12 + 372 * easeInOut(clamp01((t - 1000) / 1700))}deg)`;
+  // Tamaño fijo y posición por transform (translate + rotate sobre el centro = mismo resultado que left/top + rotate), sin invalidar layout
+  setStyle(beam, 'width', n3(2 * R, 1) + 'px'); setStyle(beam, 'height', n3(H, 1) + 'px');
+  setStyle(beam, 'opacity', n3(clamp01((t - 1000) / 260)));
+  setStyle(beam, 'transform', `translate(${n3(lx - R, 1)}px,${n3(ly - H / 2, 1)}px) rotate(${n3(-12 + 372 * easeInOut(clamp01((t - 1000) / 1700)), 2)}deg)`);
   if (t > 2300) {
     const k = Math.pow(clamp01((t - 2300) / 850), 2.2), rad = k * (R + 120);
     const mask = `radial-gradient(circle at ${lx}px ${ly}px, transparent ${rad}px, #000 ${rad + 90}px)`;

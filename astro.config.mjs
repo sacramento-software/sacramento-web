@@ -10,6 +10,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
+  // CSS inline en el HTML: evita la petición que bloquea el render (el total ronda 30 KB)
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],

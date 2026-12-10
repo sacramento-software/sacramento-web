@@ -7,8 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "design": "npx serve design"
+    "design": "npx serve design",
+    "typecheck": "tsc --noEmit",
+    "icons": "node tools/generate-icons.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -19,7 +20,6 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3"
   }
 }

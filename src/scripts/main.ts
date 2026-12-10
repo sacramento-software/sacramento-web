@@ -1,7 +1,7 @@
 // Punto de entrada del cliente: un solo bucle rAF que reparte frames a intro, faro y proyectos.
 import './theme';
 import './reveal';
-import { initIntro, introFrame } from './intro';
+import { initIntro, introFrame, introCovering } from './intro';
 import { heroFrame, resetBeamClock } from './lighthouse';
 import { projectsFrame } from './projects';
 
@@ -11,7 +11,7 @@ initIntro(resetBeamClock);
 function tick(now: number): void {
   requestAnimationFrame(tick);
   introFrame(now);
-  heroFrame(now);
+  if (!introCovering(now)) heroFrame(now);
   projectsFrame();
 }
 requestAnimationFrame(tick);

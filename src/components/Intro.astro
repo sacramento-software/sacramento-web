@@ -25,9 +25,9 @@ const t = getCopy(Astro.props.lang as Lang);
 </div>
 
 <style>
-  .intro{display:none;position:fixed;inset:0;z-index:200;background:var(--surface-page);overflow:hidden;cursor:pointer}
+  .intro{display:none;position:fixed;inset:0;z-index:200;background:var(--surface-page);overflow:hidden;cursor:pointer;contain:layout paint}
   :global(html.intro-on) .intro{display:block}
-  .beam{position:absolute;left:0;top:0;width:10px;height:10px;opacity:0;pointer-events:none;filter:blur(6px)}
+  .beam{position:absolute;left:0;top:0;width:10px;height:10px;opacity:0;pointer-events:none;filter:blur(6px);will-change:transform,opacity}
   .beam-shape{position:absolute;inset:0;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,50% 50%,0 100%);background:linear-gradient(90deg,rgba(201,176,138,0) 0%,rgba(201,176,138,.7) 47%,rgba(201,176,138,.7) 53%,rgba(201,176,138,0) 100%)}
   .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;pointer-events:none}
   .mark{position:relative;height:min(44vh,380px);aspect-ratio:340/875;opacity:0}

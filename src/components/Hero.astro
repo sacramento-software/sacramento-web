@@ -39,9 +39,9 @@ const words = t.heroTitle.split(' ');
 </section>
 
 <style>
-  .hero{position:relative;min-height:100vh;padding-top:72px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+  .hero{position:relative;min-height:100vh;padding-top:72px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;contain:layout}
   .sand-band{position:absolute;left:0;right:0;bottom:0;height:16vh;background:var(--surface-sand);border-top:1px solid var(--border-default);transition:background-color .4s}
-  .ss-hero-beam{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:100% 50%;pointer-events:none;z-index:1;filter:blur(5px)}
+  .ss-hero-beam{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:100% 50%;pointer-events:none;z-index:1;filter:blur(5px);will-change:transform}
   .beam-shape{position:absolute;inset:0;clip-path:polygon(0 0,100% 49.4%,100% 50.6%,0 100%);background:linear-gradient(270deg,var(--ss-beam,rgba(201,176,138,.62)) 0%,rgba(223,206,178,0) 100%)}
   .grid{position:relative;z-index:2;flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px 16vh;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:end}
   .text{align-self:center;padding:56px 0;display:flex;flex-direction:column;align-items:flex-start}

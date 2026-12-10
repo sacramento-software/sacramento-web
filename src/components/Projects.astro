@@ -44,7 +44,7 @@ const total = pad(t.projects.length);
           {t.projects.map((p, i) => (
             <div class="layer" data-layer>
               <div class="box" style={`background:${projectVisuals[i].bg};padding:${projectVisuals[i].pad}`}>
-                <Image src={projectVisuals[i].img} alt={p.name} width={720} quality={82} format="webp" loading="eager" decoding="async" />
+                <Image src={projectVisuals[i].img} alt={p.name} width={720} quality={82} format="webp" loading="lazy" decoding="async" />
               </div>
               <div class="shade" data-shade></div>
             </div>

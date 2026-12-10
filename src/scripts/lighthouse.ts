@@ -1,5 +1,7 @@
 // Haz del faro del hero: puerto 1:1 de heroFrame y del seguimiento del puntero de design/index.html.
 // Gira solo (barrido) y sigue al mouse (no en touch). Bajo 640px el faro está oculto y no se calcula nada.
+import { setStyle, n3 } from './dom';
+
 const BEAM_SPEED_S = 7; // beamSpeed del diseño
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -73,22 +75,22 @@ export function heroFrame(now: number): void {
   far = far * far * (3 - 2 * far);
   // level: 1 = barrido normal; siguiendo va de 0.1 (puntero pegado al faro) a 1 (lejos)
   const level = 1 + ((0.1 + 0.9 * far) - 1) * b;
-  beam.style.opacity = String(level);
+  setStyle(beam, 'opacity', n3(level));
   // En modo claro no se aclara al seguir el mouse: un haz más brillante se pierde contra el fondo celeste
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const boostLight = dark ? 0.7 * far * b : 0;
-  beam.style.filter = `blur(${5 - 2 * b}px) brightness(${1 + boostLight})`;
+  setStyle(beam, 'filter', `blur(${n3(5 - 2 * b)}px) brightness(${n3(1 + boostLight)})`);
   // La lámpara del faro también se atenúa cuando el puntero está cerca
-  if (glow) glow.style.opacity = String(1 + ((0.25 + 0.75 * far) - 1) * b);
-  beam.style.width = R + 'px'; beam.style.height = H + 'px';
-  beam.style.left = lx - R + 'px'; beam.style.top = ly - H / 2 + 'px';
-  beam.style.transform = `rotate(${th}deg)`;
+  if (glow) setStyle(glow, 'opacity', n3(1 + ((0.25 + 0.75 * far) - 1) * b));
+  setStyle(beam, 'width', n3(R, 1) + 'px'); setStyle(beam, 'height', n3(H, 1) + 'px');
+  // Posición por transform (translate + rotate sobre su origen 100% 50%, equivalente a left/top + rotate): no invalida layout
+  setStyle(beam, 'transform', `translate(${n3(lx - R, 1)}px,${n3(ly - H / 2, 1)}px) rotate(${n3(th, 2)}deg)`);
   // Solo se iluminan las palabras que el haz alcanza
   lits.forEach((lit, i) => {
     if (!lit) return;
     let k = Math.max(0, 1 - Math.abs(wrap(th - angs[i])) / 6.5);
     k = k * k * (3 - 2 * k);
     k *= Math.max(0, Math.min(1, (R - dists[i]) / 80)) * Math.min(1, level + 0.2);
-    lit.style.opacity = String(k);
+    setStyle(lit, 'opacity', n3(k));
   });
 }
