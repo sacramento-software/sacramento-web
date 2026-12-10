@@ -1,0 +1,86 @@
+---
+// Scroll fijo (sticky) con 3 proyectos. La secuencia la maneja scripts/projects.ts.
+import { Image } from 'astro:assets';
+import Tag from './ui/Tag.astro';
+import Button from './ui/Button.astro';
+import { projectVisuals } from '../data/projects';
+import { getCopy, type Lang } from '../i18n';
+
+const t = getCopy(Astro.props.lang as Lang);
+const pad = (n: number) => (n < 10 ? '0' : '') + n;
+const total = pad(t.projects.length);
+---
+<section id="proyectos" class="projects" data-projects aria-labelledby="proj-title">
+  <div class="sticky">
+    <div class="wrap">
+      <div class="top">
+        <div class="titles">
+          <span class="eyebrow">{t.projEyebrow}</span>
+          <h2 id="proj-title" class="h2">{t.projTitle}</h2>
+        </div>
+        <div class="steps">
+          {t.projects.map((p, i) => (
+            <button type="button" class="step" data-go={i} aria-label={`${pad(i + 1)} — ${p.name}`}>
+              {pad(i + 1)}
+              <span class="track"><span class="bar" data-pbar></span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="body">
+        <div class="texts" data-ptexts>
+          {t.projects.map((p, i) => (
+            <article class="ptext" data-ptext data-active={i === 0 ? 'true' : 'false'}>
+              <span class="count">{pad(i + 1)} / {total} · {p.sector}</span>
+              <h3>{p.name}</h3>
+              <p class="kind">{p.kind}</p>
+              <p class="desc">{p.desc}</p>
+              <ul class="tags">{p.tags.map((tag) => <li><Tag>{tag}</Tag></li>)}</ul>
+              <div class="cta"><Button variant="link" href="#contacto" iconRight="arrow-right">{t.projCta}</Button></div>
+            </article>
+          ))}
+        </div>
+        <div class="stage" data-stage>
+          {t.projects.map((p, i) => (
+            <div class="layer" data-layer>
+              <div class="box" style={`background:${projectVisuals[i].bg};padding:${projectVisuals[i].pad}`}>
+                <Image src={projectVisuals[i].img} alt={p.name} width={720} quality={82} format="webp" loading="eager" decoding="async" />
+              </div>
+              <div class="shade" data-shade></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects{position:relative;height:360vh;background:var(--surface-page)}
+  .sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 32px;box-sizing:border-box;overflow:hidden}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(20px,4vh,44px)}
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+  .titles{display:flex;flex-direction:column;gap:14px}
+  .steps{display:flex;gap:10px}
+  .step{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:none;border:0;padding:6px 0;cursor:pointer;font:500 12px/1 var(--font-mono);color:var(--fg-3)}
+  .track{position:relative;display:block;width:72px;height:3px;border-radius:3px;background:var(--border-default);overflow:hidden}
+  .bar{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:3px;background:var(--fg-1);transform-origin:0 50%;transform:scaleX(0)}
+  .step:first-child .bar{transform:scaleX(1)}
+  .body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,64px);align-items:center}
+  /* Los 3 textos comparten celda (están todos en el HTML); solo el activo es visible */
+  .texts{display:grid;min-height:280px}
+  .ptext{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-content:center}
+  .ptext[data-active='false']{visibility:hidden}
+  .count{font:500 13px/1 var(--font-mono);letter-spacing:.06em;color:var(--fg-accent)}
+  h3{margin:0;font:600 clamp(30px,3.4vw,48px)/1.08 var(--font-display);letter-spacing:-0.015em;color:var(--fg-1);text-wrap:balance}
+  .kind{margin:0;font:600 18px/1.35 var(--font-display);color:var(--fg-1)}
+  .desc{margin:0;max-width:440px;font:400 17px/1.6 var(--font-body);color:var(--fg-2);text-wrap:pretty}
+  .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .cta{margin-top:8px}
+  .stage{position:relative;width:100%;max-width:540px;justify-self:center;height:clamp(220px,32vw,440px);max-height:48vh;border-radius:32px;overflow:hidden;background:var(--surface-sunken);box-shadow:0 40px 80px -40px rgba(11,26,43,.5);transform-origin:50% 60%}
+  .layer{position:absolute;inset:0;border-radius:32px;overflow:hidden;will-change:transform;transform:translateY(100%)}
+  .layer:first-child{transform:none}
+  .box{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .box :global(img){width:100%;height:100%;object-fit:contain;display:block}
+  .shade{position:absolute;inset:0;background:#0B1A2B;opacity:0}
+</style>

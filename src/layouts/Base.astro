@@ -57,7 +57,7 @@ const alternates = [
         var d = document.documentElement;
         var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
         if (get('ss-theme') === 'dark') d.setAttribute('data-theme', 'dark');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !get('ss-intro-seen')) d.classList.add('intro-on');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !get('ss-intro-seen')) { d.classList.add('intro-on'); setTimeout(function () { d.classList.remove('intro-on'); }, 8000); }
       })();
     </script>
   </head>

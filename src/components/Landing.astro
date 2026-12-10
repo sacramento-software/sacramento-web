@@ -2,6 +2,9 @@
 // Página completa: se reutiliza para / (es) y /en/ (en).
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
+import Intro from './Intro.astro';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
 import About from './About.astro';
 import Testimonials from './Testimonials.astro';
 import Contact from './Contact.astro';
@@ -12,9 +15,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang}>
+  <Intro lang={lang} />
   <div class="page">
     <Header lang={lang} />
-    <main id="inicio">
+    <main>
+      <Hero lang={lang} />
+      <Projects lang={lang} />
       <About lang={lang} />
       <Testimonials lang={lang} />
       <Contact lang={lang} />
@@ -22,6 +28,6 @@ const { lang } = Astro.props;
     <Footer lang={lang} />
   </div>
   <script>
-    import '../scripts/theme';
+    import '../scripts/main';
   </script>
 </Base>
