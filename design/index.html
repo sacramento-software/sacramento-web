@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Sacramento Software — Soluciones que guían tu negocio</title>
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/tokens/base.css">
+  <link rel="stylesheet" href="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/styles.css">
+  <script src="_ds/sacramento-software-design-system-bf9da98d-b5a1-4818-8230-68eb1900ad5e/_ds_bundle.js"></script>
+  <style>
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#EAF2F8;transition:background-color .4s}
+    /* En móvil el hero va sin faro: solo texto y botones */
+    @media (max-width:639px){.ss-hero-tower,.ss-hero-beam{display:none !important}}
+    ::selection{background:#DFCEB2;color:#182F43}
+    a{color:var(--text-link)}
+    a:hover{color:var(--text-link-hover)}
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100vh;background:var(--surface-page);color:var(--fg-2);font-family:var(--font-body);transition:background-color .4s cubic-bezier(.2,0,.2,1),color .4s;overflow-x:clip">
+
+  <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ introRef }}" onClick="{{ skipIntro }}" data-screen-label="00 Intro" style="position:fixed;inset:0;z-index:200;background:var(--surface-page);overflow:hidden;cursor:pointer">
+      <div ref="{{ introBeamRef }}" style="position:absolute;left:0;top:0;width:10px;height:10px;opacity:0;pointer-events:none;filter:blur(6px)">
+        <div style="position:absolute;inset:0;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,50% 50%,0 100%);background:linear-gradient(90deg,rgba(201,176,138,0) 0%,rgba(201,176,138,.7) 47%,rgba(201,176,138,.7) 53%,rgba(201,176,138,0) 100%)"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;pointer-events:none">
+        <div ref="{{ introMarkRef }}" style="position:relative;height:min(44vh,380px);aspect-ratio:340/875;opacity:0">
+          <div style="position:absolute;left:51%;top:30.5%;width:300%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(223,206,178,.28) 0%,rgba(223,206,178,0) 60%);opacity:var(--ss-halo,0)"></div>
+          <img src="assets/logo-mark.png" alt="Sacramento Software" style="position:relative;height:100%;width:100%;display:block">
+          <div ref="{{ introGlowRef }}" style="position:absolute;left:51%;top:30.5%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.75) 16%,rgba(223,206,178,0) 58%);opacity:0"></div>
+        </div>
+        <div ref="{{ introWordRef }}" style="opacity:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+          <span style="font:700 24px/1 var(--font-display);letter-spacing:.32em;padding-left:.32em;color:var(--fg-1)">SACRAMENTO</span>
+          <span style="display:flex;align-items:center;gap:14px;font:600 11px/1 var(--font-display);letter-spacing:.5em;padding-left:.5em;color:var(--fg-accent)">
+            <span style="width:32px;height:1px;background:currentColor"></span>SOFTWARE<span style="width:32px;height:1px;background:currentColor"></span>
+          </span>
+        </div>
+      </div>
+      <span style="position:absolute;right:28px;bottom:24px;font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:var(--fg-3)">{{ t.skip }}</span>
+    </div>
+  </sc-if>
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:var(--ss-header,rgba(244,242,237,.86));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border-subtle);transition:background-color .4s">
+    <div style="max-width:1200px;height:100%;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#inicio" aria-label="Sacramento Software" style="display:flex;text-decoration:none;--paper-100:#F4F2ED">
+        <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Logo" variant="horizontal" height="{{ 38 }}" tone="{{ logoTone }}" asset-base="assets/" hint-size="190px,38px"></x-import>
+      </a>
+      <div style="display:flex;align-items:center;gap:28px">
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+          <nav style="display:flex;align-items:center;gap:28px">
+            <a href="#proyectos" style="font:500 15px/1 var(--font-body);color:var(--fg-2);text-decoration:none;transition:color .12s" style-hover="color:var(--fg-1)">{{ t.nav.projects }}</a>
+            <a href="#nosotros" style="font:500 15px/1 var(--font-body);color:var(--fg-2);text-decoration:none;transition:color .12s" style-hover="color:var(--fg-1)">{{ t.nav.about }}</a>
+            <a href="#testimonios" style="font:500 15px/1 var(--font-body);color:var(--fg-2);text-decoration:none;transition:color .12s" style-hover="color:var(--fg-1)">{{ t.nav.testimonials }}</a>
+            <a href="#contacto" style="font:500 15px/1 var(--font-body);color:var(--fg-2);text-decoration:none;transition:color .12s" style-hover="color:var(--fg-1)">{{ t.nav.contact }}</a>
+          </nav>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:10px">
+          <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.LangToggle" value="{{ lang }}" onChange="{{ setLang }}" tone="{{ langTone }}" hint-size="82px,32px"></x-import>
+          <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" aria-pressed="{{ dark }}" style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-raised);color:var(--fg-1);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s" style-hover="border-color:var(--fg-accent);color:var(--fg-accent)">
+            <sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </sc-if>
+            <sc-if value="{{ light }}" hint-placeholder-val="{{ true }}">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </sc-if>
+          </button>
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Button" variant="accent" size="sm" href="#contacto" hint-size="120px,34px">{{ t.nav.cta }}</x-import>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="inicio" ref="{{ heroRef }}" data-screen-label="01 Hero" style="position:relative;min-height:100vh;padding-top:72px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden">
+    <div style="position:absolute;left:0;right:0;bottom:0;height:16vh;background:var(--surface-sand);border-top:1px solid var(--border-default);transition:background-color .4s"></div>
+    <div ref="{{ heroBeamRef }}" class="ss-hero-beam" style="position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:100% 50%;pointer-events:none;z-index:1;filter:blur(5px)">
+      <div style="position:absolute;inset:0;clip-path:polygon(0 0,100% 49.4%,100% 50.6%,0 100%);background:linear-gradient(270deg,var(--ss-beam,rgba(201,176,138,.62)) 0%,rgba(223,206,178,0) 100%)"></div>
+    </div>
+    <div style="position:relative;z-index:2;flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px 16vh;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:end">
+      <div ref="{{ heroTextRef }}" style="align-self:center;padding:56px 0;display:flex;flex-direction:column;align-items:flex-start">
+        <span style="font:600 12px/1.4 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)">{{ t.heroEyebrow }}</span>
+        <h1 ref="{{ heroTitleRef }}" style="margin:22px 0 0;font:600 clamp(38px,6.2vw,88px)/1.04 var(--font-display);letter-spacing:-0.02em;color:var(--fg-1);display:flex;flex-wrap:wrap;column-gap:.24em">
+          <sc-for list="{{ heroWords }}" as="w" hint-placeholder-count="5">
+            <span data-word="1" style="position:relative;display:inline-block">{{ w }}<span data-lit="1" aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--ss-lit,#286473);text-shadow:0 0 30px rgba(223,206,178,.95),0 0 3px rgba(223,206,178,.7);opacity:0;pointer-events:none;white-space:nowrap">{{ w }}</span></span>
+          </sc-for>
+        </h1>
+        <p style="margin:30px 0 0;display:flex;align-items:center;gap:14px;font:500 clamp(18px,1.7vw,22px)/1.3 var(--font-display);color:var(--fg-1)">
+          <span style="width:40px;height:2px;flex:none;background:var(--gold-500)"></span>{{ t.slogan }}
+        </p>
+        <p style="margin:18px 0 0;max-width:470px;font:400 18px/1.6 var(--font-body);color:var(--fg-2);text-wrap:pretty">{{ t.heroLead }}</p>
+        <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:12px">
+          <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Button" variant="{{ primaryVariant }}" size="lg" href="#proyectos" icon-right="arrow-right" hint-size="190px,52px">{{ t.heroCta1 }}</x-import>
+          <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Button" variant="secondary" size="lg" href="#contacto" hint-size="150px,52px">{{ t.heroCta2 }}</x-import>
+        </div>
+      </div>
+      <div class="ss-hero-tower" style="display:flex;justify-content:flex-end;padding-right:6%">
+        <div ref="{{ towerRef }}" style="position:relative;height:clamp(320px,66vh,680px);aspect-ratio:340/875">
+          <div style="position:absolute;left:51%;top:30.5%;width:320%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(223,206,178,.24) 0%,rgba(223,206,178,0) 60%);opacity:var(--ss-halo,0);transition:opacity .4s;pointer-events:none"></div>
+          <img src="assets/logo-mark.png" alt="Faro de Sacramento Software" style="position:relative;height:100%;width:100%;display:block">
+          <div ref="{{ heroLampRef }}" style="position:absolute;left:51%;top:30.5%;width:0;height:0"></div>
+          <div ref="{{ heroGlowRef }}" style="position:absolute;left:51%;top:30.5%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.7) 16%,rgba(223,206,178,0) 58%);pointer-events:none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" ref="{{ projRef }}" data-screen-label="02 Proyectos" style="position:relative;height:360vh;background:var(--surface-page)">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 32px;box-sizing:border-box;overflow:hidden">
+      <div style="width:100%;max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(20px,4vh,44px)">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span style="font:600 12px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)">{{ t.projEyebrow }}</span>
+            <h2 style="margin:0;font:600 clamp(30px,3.8vw,52px)/1.08 var(--font-display);letter-spacing:-0.015em;color:var(--fg-1)">{{ t.projTitle }}</h2>
+          </div>
+          <div style="display:flex;gap:10px">
+            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.go }}" aria-label="{{ p.name }}" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:none;border:0;padding:6px 0;cursor:pointer;font:500 12px/1 var(--font-mono);color:var(--fg-3)">
+                {{ p.num }}
+                <span style="position:relative;display:block;width:72px;height:3px;border-radius:3px;background:var(--border-default);overflow:hidden">
+                  <span data-pbar="1" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:3px;background:var(--fg-1);transform-origin:0 50%;transform:scaleX(0)"></span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,64px);align-items:center">
+          <div ref="{{ projTextRef }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:280px;justify-content:center">
+            <span style="font:500 13px/1 var(--font-mono);letter-spacing:.06em;color:var(--fg-accent)">{{ proj.num }} / {{ projTotal }} · {{ proj.sector }}</span>
+            <h3 style="margin:0;font:600 clamp(30px,3.4vw,48px)/1.08 var(--font-display);letter-spacing:-0.015em;color:var(--fg-1);text-wrap:balance">{{ proj.name }}</h3>
+            <p style="margin:0;font:600 18px/1.35 var(--font-display);color:var(--fg-1)">{{ proj.kind }}</p>
+            <p style="margin:0;max-width:440px;font:400 17px/1.6 var(--font-body);color:var(--fg-2);text-wrap:pretty">{{ proj.desc }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ proj.tags }}" as="tag" hint-placeholder-count="3">
+                <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Tag" hint-size="110px,30px">{{ tag }}</x-import>
+              </sc-for>
+            </div>
+            <div style="margin-top:8px">
+              <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Button" variant="link" href="#contacto" icon-right="arrow-right" hint-size="200px,24px">{{ t.projCta }}</x-import>
+            </div>
+          </div>
+          <div ref="{{ stageRef }}" style="position:relative;width:100%;max-width:540px;justify-self:center;height:clamp(220px,32vw,440px);max-height:48vh;border-radius:32px;overflow:hidden;background:var(--surface-sunken);box-shadow:0 40px 80px -40px rgba(11,26,43,.5);transform-origin:50% 60%">
+            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+              <div data-layer="1" style="position:absolute;inset:0;border-radius:32px;overflow:hidden;will-change:transform">
+                <div style="{{ p.boxStyle }}">
+                  <img src="{{ p.img }}" alt="{{ p.name }}" style="{{ p.imgStyle }}">
+                </div>
+                <div data-shade="1" style="position:absolute;inset:0;background:#0B1A2B;opacity:0"></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" data-screen-label="03 Nosotros" style="padding:clamp(96px,14vh,160px) 0 clamp(96px,12vh,140px);background:var(--surface-page)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
+      <span style="display:block;font:600 12px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)">{{ t.aboutEyebrow }}</span>
+      <p style="margin:28px 0 0;max-width:1080px;font:600 clamp(26px,3.5vw,50px)/1.24 var(--font-display);letter-spacing:-0.012em;color:var(--fg-1);text-wrap:balance">{{ t.about }}</p>
+      <div style="margin-top:clamp(56px,9vh,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
+        <sc-for list="{{ pillars }}" as="pl" hint-placeholder-count="4">
+          <div data-reveal="1" style="display:flex">
+            <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Card" interactive="{{ true }}" padding="{{ 28 }}" hint-size="100%,220px">
+              <span style="width:52px;height:52px;border-radius:12px;background:var(--ss-tile,#E1EEF0);color:var(--fg-accent);display:flex;align-items:center;justify-content:center;margin-bottom:8px">
+                <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Icon" name="{{ pl.icon }}" size="{{ 24 }}" hint-size="24px,24px"></x-import>
+              </span>
+              <span style="font:600 19px/1.3 var(--font-display);color:var(--fg-1)">{{ pl.title }}</span>
+              <span style="font:400 16px/1.55 var(--font-body);color:var(--fg-2)">{{ pl.text }}</span>
+            </x-import>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonios" data-screen-label="04 Testimonios" style="padding:clamp(96px,14vh,150px) 0;background:var(--surface-sand);transition:background-color .4s">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+      <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
+        <span style="font:600 12px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)">{{ t.testEyebrow }}</span>
+        <h2 style="margin:0;font:600 clamp(30px,3.8vw,52px)/1.08 var(--font-display);letter-spacing:-0.015em;color:var(--fg-1)">{{ t.testTitle }}</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+        <sc-for list="{{ testimonialCards }}" as="tc" hint-placeholder-count="3">
+          <figure data-reveal="1" style="margin:0;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px;transition:background-color .4s">
+            <span style="color:var(--fg-accent);display:flex">
+              <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Icon" name="quote" size="{{ 22 }}" hint-size="22px,22px"></x-import>
+            </span>
+            <blockquote style="margin:0;flex:1;font:500 17px/1.55 var(--font-body);color:var(--fg-1);text-wrap:pretty">{{ tc.quote }}</blockquote>
+            <figcaption style="display:flex;align-items:center;gap:12px">
+              <span style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface-inverse);color:#F4F2ED;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--font-display);letter-spacing:.04em">{{ tc.initials }}</span>
+              <span style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                <span style="font:600 15px/1.2 var(--font-display);color:var(--fg-1)">{{ tc.name }}</span>
+                <span style="font:400 14px/1.3 var(--font-body);color:var(--fg-3)">{{ tc.company }}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" data-screen-label="05 Contacto" style="padding:clamp(96px,14vh,150px) 0 clamp(64px,10vh,110px);background:var(--surface-page)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
+      <div data-reveal="1" style="position:relative;overflow:hidden;border-radius:36px;background:var(--ss-panel,#182F43);padding:clamp(36px,6vw,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,72px);align-items:center;transition:background-color .4s">
+        <div style="position:relative;display:flex;flex-direction:column;gap:18px">
+          <span style="font:600 12px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:#DFCEB2">{{ t.contactEyebrow }}</span>
+          <h2 style="margin:0;font:600 clamp(34px,4.4vw,60px)/1.06 var(--font-display);letter-spacing:-0.018em;color:#F4F2ED">{{ t.contactTitle }}</h2>
+          <p style="margin:0;max-width:440px;font:400 18px/1.6 var(--font-body);color:#9AAEC0;text-wrap:pretty">{{ t.contactLead }}</p>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:14px">
+          <a href="{{ waHref }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:24px;background:rgba(244,242,237,.06);border:1px solid rgba(244,242,237,.14);color:#F4F2ED;text-decoration:none;transition:background-color .2s cubic-bezier(.2,0,.2,1),transform .2s cubic-bezier(.2,0,.2,1)" style-hover="background:rgba(244,242,237,.12);transform:translateY(-2px);color:#F4F2ED">
+            <span style="width:40px;height:40px;flex:none;color:#F4F2ED;display:flex;align-items:center;justify-content:center">
+              <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <span style="font:500 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#9CC3CC">WhatsApp</span>
+              <span style="font:600 clamp(17px,1.6vw,21px)/1.2 var(--font-display);overflow-wrap:anywhere">{{ t.waValue }}</span>
+              <span style="font:400 15px/1.3 var(--font-body);color:#9AAEC0">{{ t.waAction }}</span>
+            </span>
+            <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Icon" name="arrow-up-right" size="{{ 22 }}" hint-size="22px,22px"></x-import>
+          </a>
+          <a href="{{ mailHref }}" style="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:24px;background:rgba(244,242,237,.06);border:1px solid rgba(244,242,237,.14);color:#F4F2ED;text-decoration:none;transition:background-color .2s cubic-bezier(.2,0,.2,1),transform .2s cubic-bezier(.2,0,.2,1)" style-hover="background:rgba(244,242,237,.12);transform:translateY(-2px);color:#F4F2ED">
+            <span style="width:40px;height:40px;flex:none;color:#F4F2ED;display:flex;align-items:center;justify-content:center">
+              <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Icon" name="mail" size="{{ 34 }}" hint-size="34px,34px"></x-import>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <span style="font:500 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#9CC3CC">Email</span>
+              <span style="font:600 clamp(17px,1.6vw,21px)/1.2 var(--font-display);overflow-wrap:anywhere">{{ t.mailValue }}</span>
+              <span style="font:400 15px/1.3 var(--font-body);color:#9AAEC0">{{ t.mailAction }}</span>
+            </span>
+            <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Icon" name="arrow-up-right" size="{{ 22 }}" hint-size="22px,22px"></x-import>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#182F43">
+    <div style="max-width:1200px;margin:0 auto;padding:40px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+      <span style="display:flex;--paper-100:#F4F2ED">
+        <x-import component-from-global-scope="SacramentoSoftwareDesignSystem_bf9da9.Logo" variant="horizontal" height="{{ 34 }}" tone="inverse" asset-base="assets/" hint-size="170px,34px"></x-import>
+      </span>
+      <span style="font:600 11px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:#9CC3CC">{{ t.slogan }}</span>
+      <span style="font:400 14px/1.4 var(--font-body);color:#9AAEC0">{{ t.rights }}</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ devicePreview }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:1000;background:#1B2733;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain">
+      <span style="font:500 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#9AAEC0">{{ deviceLabel }}</span>
+      <div style="{{ deviceFitStyle }}">
+        <div style="{{ deviceShellStyle }}">
+          <iframe src="{{ deviceFrameSrc }}" title="{{ deviceLabel }}" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;'desktop'|'tablet'|'mobile'&quot;,&quot;section&quot;:&quot;Vista previa&quot;},&quot;introMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;first&quot;,&quot;always&quot;,&quot;never&quot;],&quot;default&quot;:&quot;first&quot;,&quot;tsType&quot;:&quot;'first'|'always'|'never'&quot;,&quot;section&quot;:&quot;Intro&quot;},&quot;beamSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:4,&quot;max&quot;:14,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:7,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Faro&quot;},&quot;beamFollow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Faro&quot;}}">
+class Component extends DCLogic {
+  static COPY = {
+    es: {
+      skip: 'Saltar intro',
+      nav: { projects: 'Proyectos', about: 'Nosotros', testimonials: 'Testimonios', contact: 'Contacto', cta: 'Escríbenos' },
+      night: 'Cambiar a modo noche', day: 'Cambiar a modo día',
+      heroEyebrow: 'Sistemas de gestión · Inteligencia artificial',
+      heroTitle: 'Sistemas a medida e inteligencia artificial',
+      slogan: 'Soluciones que guían tu negocio.',
+      heroLead: 'Construimos el sistema que tu empresa necesita y lo conectamos con IA para que tu equipo trabaje con más orden.',
+      heroCta1: 'Ver proyectos', heroCta2: 'Escríbenos', scroll: 'Desliza',
+      projEyebrow: 'Proyectos', projTitle: 'Sistemas que ya están en marcha.', projCta: 'Quiero un sistema así',
+      projects: [
+        { name: 'Café Costura', sector: 'Gastronomía', kind: 'Sistema de gestión para cafetería', desc: 'Ventas, stock y pedidos en un mismo lugar, para que el equipo atienda sin planillas sueltas.', tags: ['Punto de venta', 'Stock', 'Reportes'], img: 'assets/proyectos/cafe-costura-logo.png', logo: true, bg: '#FFFFFF', pad: '5%' },
+        { name: 'Sistema de Parking', sector: 'Movilidad', kind: 'Control de estacionamiento', desc: 'Registro de ingresos y salidas, tarifas por tiempo y cierre de caja diario.', tags: ['Ingresos y salidas', 'Tarifas', 'Caja diaria'], img: 'assets/proyectos/parkward-logo.png', logo: true, bg: '#000000', pad: '6%' },
+        { name: 'Federación Uruguaya de Canotaje', sector: 'Deporte', kind: 'Sistema de gestión federativa', desc: 'Padrón de atletas y clubes, licencias y competencias, administrados desde un solo sistema.', tags: ['Atletas y clubes', 'Licencias', 'Competencias'], img: 'assets/proyectos/canotaje-logo.jpg', logo: true, bg: '#0268B3', pad: '0' }
+      ],
+      aboutEyebrow: 'Nosotros',
+      about: 'Diseñamos sistemas de gestión a medida e implementamos inteligencia artificial en empresas.',
+      pillars: [
+        { icon: 'layout-dashboard', title: 'Sistemas a medida', text: 'ERP, CRM y gestión interna pensados para tu forma de trabajar.' },
+        { icon: 'bot', title: 'Inteligencia artificial', text: 'Agentes y automatizaciones que se encargan de las tareas repetitivas.' },
+        { icon: 'plug-zap', title: 'Integraciones', text: 'Hacemos que tus sistemas hablen entre sí, sin cargas duplicadas.' },
+        { icon: 'handshake', title: 'Acompañamiento', text: 'Seguimos a tu lado después de la entrega, con soporte y mejoras.' }
+      ],
+      testEyebrow: 'Testimonios', testTitle: 'Lo que dicen nuestros clientes.', prev: 'Anterior', next: 'Siguiente',
+      testimonials: [
+        { quote: 'Hoy sabemos qué se vende y qué falta reponer sin abrir una sola planilla.', name: 'Nombre Apellido', company: 'Café Costura' },
+        { quote: 'El cierre de caja pasó de ser un problema diario a un trámite de minutos.', name: 'Nombre Apellido', company: 'Sistema de Parking' },
+        { quote: 'Tenemos atletas, clubes y competencias ordenados en un mismo lugar.', name: 'Nombre Apellido', company: 'Federación Uruguaya de Canotaje' }
+      ],
+      contactEyebrow: 'Contacto', contactTitle: 'Cuéntanos tu proyecto.',
+      contactLead: 'Escríbenos por el canal que prefieras y coordinamos una primera conversación.',
+      waValue: '+598 91 839 639', waAction: 'Escribir por WhatsApp',
+      mailValue: 'info@sacramentosoftware.com', mailAction: 'Enviar un correo',
+      rights: '© 2026 Sacramento Software. Todos los derechos reservados.'
+    },
+    en: {
+      skip: 'Skip intro',
+      nav: { projects: 'Projects', about: 'About', testimonials: 'Testimonials', contact: 'Contact', cta: 'Write to us' },
+      night: 'Switch to night mode', day: 'Switch to day mode',
+      heroEyebrow: 'Management systems · Artificial intelligence',
+      heroTitle: 'Custom systems and artificial intelligence',
+      slogan: 'Solutions that guide your business.',
+      heroLead: 'We build the system your company needs and connect it with AI so your team works with more order.',
+      heroCta1: 'See projects', heroCta2: 'Write to us', scroll: 'Scroll',
+      projEyebrow: 'Projects', projTitle: 'Systems already up and running.', projCta: 'I want a system like this',
+      projects: [
+        { name: 'Café Costura', sector: 'Hospitality', kind: 'Management system for a café', desc: 'Sales, stock and orders in one place, so the team serves customers without loose spreadsheets.', tags: ['Point of sale', 'Stock', 'Reports'], img: 'assets/proyectos/cafe-costura-logo.png', logo: true, bg: '#FFFFFF', pad: '5%' },
+        { name: 'Parking System', sector: 'Mobility', kind: 'Parking control', desc: 'Entry and exit logging, time-based rates and daily cash closing.', tags: ['Entries and exits', 'Rates', 'Daily cash'], img: 'assets/proyectos/parkward-logo.png', logo: true, bg: '#000000', pad: '6%' },
+        { name: 'Uruguayan Canoe Federation', sector: 'Sports', kind: 'Federation management system', desc: 'Athlete and club registry, licenses and competitions, managed from a single system.', tags: ['Athletes and clubs', 'Licenses', 'Competitions'], img: 'assets/proyectos/canotaje-logo.jpg', logo: true, bg: '#0268B3', pad: '0' }
+      ],
+      aboutEyebrow: 'About us',
+      about: 'We design custom management systems and implement artificial intelligence in companies.',
+      pillars: [
+        { icon: 'layout-dashboard', title: 'Custom systems', text: 'ERP, CRM and internal tools built around the way you work.' },
+        { icon: 'bot', title: 'Artificial intelligence', text: 'Agents and automations that take care of repetitive tasks.' },
+        { icon: 'plug-zap', title: 'Integrations', text: 'We make your systems talk to each other, with no duplicate data entry.' },
+        { icon: 'handshake', title: 'Ongoing support', text: 'We stay with you after delivery, with support and improvements.' }
+      ],
+      testEyebrow: 'Testimonials', testTitle: 'What our clients say.', prev: 'Previous', next: 'Next',
+      testimonials: [
+        { quote: 'Today we know what sells and what needs restocking without opening a single spreadsheet.', name: 'Full Name', company: 'Café Costura' },
+        { quote: 'Closing the till went from a daily headache to a few minutes of work.', name: 'Full Name', company: 'Parking System' },
+        { quote: 'Athletes, clubs and competitions are now organized in one place.', name: 'Full Name', company: 'Uruguayan Canoe Federation' }
+      ],
+      contactEyebrow: 'Contact', contactTitle: 'Tell us about your project.',
+      contactLead: 'Write to us on the channel you prefer and we will set up a first conversation.',
+      waValue: '+598 91 839 639', waAction: 'Message on WhatsApp',
+      mailValue: 'info@sacramentosoftware.com', mailAction: 'Send an email',
+      rights: '© 2026 Sacramento Software. All rights reserved.'
+    }
+  };
+  static DARK = {
+    '--surface-page': '#0B1A2B', '--surface-sand': '#12263A', '--surface-raised': '#182F43', '--surface-sunken': '#12263A',
+    '--surface-inverse': '#286473', '--surface-card': '#182F43', '--surface-inverse-deep': '#0B1A2B',
+    '--text-heading': '#F4F2ED', '--text-muted': '#8A9DB0', '--text-link': '#9CC3CC', '--text-link-hover': '#F4F2ED',
+    '--paper-0': '#182F43', '--paper-50': '#23405A', '--paper-100': '#0B1A2B', '--paper-200': '#12263A', '--paper-300': 'rgba(244,242,237,.14)', '--paper-400': 'rgba(244,242,237,.26)',
+    '--border-focus': '#9CC3CC', '--sand-100': '#12263A', '--sand-200': 'rgba(244,242,237,.14)', '--teal-100': 'rgba(156,195,204,.14)', '--teal-700': '#7FB3C0', '--teal-800': '#9CC3CC',
+    '--action-accent': '#286473', '--action-accent-hover': '#33778A', '--action-accent-press': '#18505D',
+    '--navy-800': '#F4F2ED', '--navy-700': '#E3E9EF', '--navy-900': '#FFFFFF',
+    '--fg-1': '#F4F2ED', '--fg-2': '#9AAEC0', '--fg-3': '#8A9DB0', '--text-body': '#9AAEC0', '--fg-accent': '#9CC3CC',
+    '--border-subtle': 'rgba(244,242,237,.08)', '--border-default': 'rgba(244,242,237,.12)', '--border-strong': 'rgba(244,242,237,.24)',
+    '--ss-header': 'rgba(11,26,43,.82)', '--ss-beam': 'rgba(223,206,178,.36)', '--ss-lit': '#DFCEB2',
+    '--ss-tile': 'rgba(156,195,204,.12)', '--ss-panel': '#12263A', '--ss-halo': '1'
+  };
+
+  // Modo claro: fondo celeste muy claro para que se lea mejor el haz del faro
+  static LIGHT = {
+    '--surface-page': '#EAF2F8', '--ss-header': 'rgba(219,231,241,.9)', '--fg-3': '#5B6773',
+    '--ss-beam': 'rgba(180,150,104,.72)'
+  };
+
+  rootRef = React.createRef(); introRef = React.createRef(); introBeamRef = React.createRef(); introMarkRef = React.createRef();
+  introGlowRef = React.createRef(); introWordRef = React.createRef(); heroRef = React.createRef(); heroBeamRef = React.createRef();
+  heroLampRef = React.createRef(); heroGlowRef = React.createRef(); heroTitleRef = React.createRef(); heroTextRef = React.createRef(); towerRef = React.createRef();
+  projRef = React.createRef(); stageRef = React.createRef(); projTextRef = React.createRef(); aboutRef = React.createRef(); quoteRef = React.createRef();
+
+  state = this.initState();
+
+  initState() {
+    const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const mode = this.props.introMode ?? 'first';
+    this.reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const showIntro = !this.reduce && (mode === 'always' || (mode === 'first' && !get('ss-intro-seen')));
+    // Arranca siempre en claro salvo que el visitante haya elegido oscuro
+    const savedTheme = get('ss-theme');
+    return { lang: get('ss-lang') || 'es', theme: savedTheme === 'dark' ? 'dark' : 'light', showIntro, projIdx: 0, tIdx: 0, wide: window.innerWidth >= 960 };
+  }
+
+  componentDidMount() {
+    this.applyTheme();
+    this.onResize = () => { const w = window.innerWidth >= 960; if (w !== this.state.wide) this.setState({ wide: w }); else if (this.previewOn) this.forceUpdate(); };
+    window.addEventListener('resize', this.onResize);
+    // Posición del mouse para que el faro lo siga (solo mouse/lápiz, no touch)
+    this.onPointer = e => { if (e.pointerType !== 'touch') this.pointer = { x: e.clientX, y: e.clientY, t: performance.now() }; };
+    this.onPointerOut = e => { if (!e.relatedTarget) this.pointer = null; };
+    window.addEventListener('pointermove', this.onPointer, { passive: true });
+    document.addEventListener('mouseout', this.onPointerOut);
+    this.heroT0 = performance.now();
+    if (this.state.showIntro) { this.introT0 = performance.now(); document.documentElement.style.overflow = 'hidden'; }
+    else this.heroEntrance();
+    this.setupReveal();
+    // El tema se sincroniza en cada frame: no depende de que el runtime llame a componentDidUpdate
+    this.tick = now => { this.raf = requestAnimationFrame(this.tick); if (this.previewOn) return; if (this.appliedTheme !== this.state.theme) this.applyTheme(); if (this.state.showIntro) this.introFrame(now); this.heroFrame(now); this.projFrame(); this.aboutFrame(); };
+    this.raf = requestAnimationFrame(this.tick);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('pointermove', this.onPointer); document.removeEventListener('mouseout', this.onPointerOut);
+    this.io && this.io.disconnect(); document.documentElement.style.overflow = '';
+    Object.keys(Component.DARK).forEach(k => document.documentElement.style.removeProperty(k));
+  }
+  componentDidUpdate() {
+    // El runtime no pasa el estado anterior (llegaba undefined y rompía cada actualización): lo guardamos nosotros
+    const { projIdx, tIdx, theme } = this.state;
+    if (this.appliedTheme !== theme) this.applyTheme();
+    const fade = el => el && el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+    if (this.prevProj !== undefined && this.prevProj !== projIdx) fade(this.projTextRef.current);
+    if (this.prevT !== undefined && this.prevT !== tIdx) fade(this.quoteRef.current);
+    this.prevProj = projIdx; this.prevT = tIdx;
+  }
+
+  applyTheme() {
+    const root = this.rootRef.current; if (!root) return;
+    const dark = this.state.theme === 'dark';
+    this.appliedTheme = this.state.theme;
+    // Las variables van en <html>: el re-render del componente no las pisa y los alias de :root (--text-heading, --action-*, etc.) también cambian
+    const html = document.documentElement;
+    Object.entries(Component.DARK).forEach(([k, v]) => {
+      dark ? html.style.setProperty(k, v) : html.style.removeProperty(k);
+      root.style.removeProperty(k);
+    });
+    // Va después de DARK porque DARK borra estas mismas variables en modo claro
+    Object.entries(Component.LIGHT).forEach(([k, v]) => {
+      if (!dark) html.style.setProperty(k, v);
+    });
+    html.style.colorScheme = dark ? 'dark' : 'light';
+    document.body.style.background = dark ? '#0B1A2B' : '#EAF2F8';
+  }
+
+  setupReveal() {
+    const root = this.rootRef.current; if (!root || !('IntersectionObserver' in window)) return;
+    this.io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; this.io.unobserve(el);
+      const sibs = Array.from(el.parentNode.children).filter(c => c.hasAttribute('data-reveal'));
+      const delay = Math.max(0, sibs.indexOf(el)) * 90;
+      el.style.opacity = '';
+      el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    root.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.style.opacity = '0'; this.io.observe(el);
+    });
+  }
+
+  heroEntrance() {
+    const kids = this.heroTextRef.current ? Array.from(this.heroTextRef.current.children) : [];
+    kids.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 80 + i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    const tw = this.towerRef.current;
+    tw && tw.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    this.heroT0 = performance.now();
+  }
+
+  introFrame(now) {
+    const ov = this.introRef.current, mark = this.introMarkRef.current; if (!ov || !mark) return;
+    const t = now - this.introT0, c = x => Math.max(0, Math.min(1, x));
+    const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const m = eo(c(t / 600));
+    mark.style.opacity = m; mark.style.transform = 'translateY(' + (1 - m) * 18 + 'px)';
+    const g = c((t - 450) / 600), flick = t < 950 ? (Math.sin(t * 0.07) > 0.2 ? 1 : 0.45) : 1;
+    this.introGlowRef.current.style.opacity = g * flick;
+    this.introWordRef.current.style.opacity = eo(c((t - 700) / 600));
+    const r = mark.getBoundingClientRect(), lx = r.left + r.width * 0.51, ly = r.top + r.height * 0.305;
+    const R = Math.hypot(window.innerWidth, window.innerHeight), H = 2 * R * Math.tan(5 * Math.PI / 180);
+    const b = this.introBeamRef.current;
+    b.style.width = 2 * R + 'px'; b.style.height = H + 'px'; b.style.left = lx - R + 'px'; b.style.top = ly - H / 2 + 'px';
+    b.style.opacity = c((t - 1000) / 260);
+    b.style.transform = 'rotate(' + (-12 + 372 * eio(c((t - 1000) / 1700))) + 'deg)';
+    if (t > 2300) {
+      const k = Math.pow(c((t - 2300) / 850), 2.2), rad = k * (R + 120);
+      const mk = 'radial-gradient(circle at ' + lx + 'px ' + ly + 'px, transparent ' + rad + 'px, #000 ' + (rad + 90) + 'px)';
+      ov.style.webkitMaskImage = mk; ov.style.maskImage = mk;
+    }
+    if (t > 3200) this.finishIntro();
+  }
+  finishIntro() {
+    if (this.introDone) return; this.introDone = true;
+    try { localStorage.setItem('ss-intro-seen', '1'); } catch (e) {}
+    document.documentElement.style.overflow = '';
+    this.setState({ showIntro: false }, () => this.heroEntrance());
+  }
+
+  heroFrame(now) {
+    const hero = this.heroRef.current, lamp = this.heroLampRef.current, beam = this.heroBeamRef.current; if (!hero || !lamp || !beam) return;
+    // En móvil el faro está oculto: no se calcula el haz ni se iluminan las palabras del título
+    if (window.innerWidth < 640) return;
+    const hr = hero.getBoundingClientRect(); if (hr.bottom < 0) return;
+    const lr = lamp.getBoundingClientRect(), lx = lr.left - hr.left, ly = lr.top - hr.top;
+    const words = hero.querySelectorAll('[data-word]'); if (!words.length) return;
+    const angs = [], dists = []; let mn = 999, mx = -999;
+    words.forEach(w => {
+      const r = w.getBoundingClientRect(), wx = r.left + r.width / 2 - hr.left, wy = r.top + r.height / 2 - hr.top;
+      const a = Math.atan2(-(wy - ly), -(wx - lx)) * 180 / Math.PI; angs.push(a); mn = Math.min(mn, a); mx = Math.max(mx, a);
+      dists.push(Math.hypot(wx - lx, wy - ly) - r.width / 2);
+    });
+    const period = (this.props.beamSpeed ?? 7) * 1000, mid = (mn + mx) / 2, amp = (mx - mn) / 2 + 6;
+    const tt = this.reduce ? 0 : now - this.heroT0;
+    const sweep = mid + amp * Math.cos(2 * Math.PI * tt / period);
+    // Ángulos normalizados a (-180, 180] para interpolar por el camino corto
+    const wrap = a => ((a % 360) + 540) % 360 - 180;
+    const ptr = this.pointer, follow = (this.props.beamFollow ?? true) && ptr && now - ptr.t < 2500 && ptr.y < hr.bottom;
+    let target = sweep, dist = 0;
+    if (follow) {
+      const px = ptr.x - hr.left, py = ptr.y - hr.top;
+      target = Math.atan2(-(py - ly), -(px - lx)) * 180 / Math.PI;
+      dist = Math.hypot(px - lx, py - ly);
+    }
+    if (this.beamAng == null) this.beamAng = target;
+    // Sigue rápido al mouse; al quedar quieto vuelve suave al barrido automático
+    this.beamAng = wrap(this.beamAng + wrap(target - this.beamAng) * (follow ? 0.14 : 0.04));
+    this.beamBoost = (this.beamBoost || 0) + ((follow ? 1 : 0) - (this.beamBoost || 0)) * 0.08;
+    const th = this.beamAng;
+    // Alcance: barrido = hasta el borde; siguiendo = hasta el puntero (suavizado)
+    const Rfull = Math.max(700, lx + 120), b = this.beamBoost;
+    if (follow) this.beamReach = dist;
+    const reach = Math.max(60, this.beamReach || Rfull);
+    const R = Rfull + (reach - Rfull) * b, H = 2 * R * Math.tan((7 - 1.5 * b) * Math.PI / 180);
+    // Intensidad: más lejos el puntero = haz más intenso; cerca = tenue
+    let far = Math.max(0, Math.min(1, (reach - 60) / 640)); far = far * far * (3 - 2 * far);
+    // level: 1 = barrido normal; siguiendo va de 0.1 (puntero pegado al faro) a 1 (lejos)
+    const level = 1 + ((0.1 + 0.9 * far) - 1) * b;
+    beam.style.opacity = level;
+    // En modo claro no se aclara al seguir el mouse: un haz más brillante se pierde contra el fondo celeste
+    const boostLight = this.state.theme === 'dark' ? 0.7 * far * b : 0;
+    beam.style.filter = 'blur(' + (5 - 2 * b) + 'px) brightness(' + (1 + boostLight) + ')';
+    // La lámpara del faro también se atenúa cuando el puntero está cerca
+    const glow = this.heroGlowRef.current;
+    if (glow) glow.style.opacity = 1 + ((0.25 + 0.75 * far) - 1) * b;
+    beam.style.width = R + 'px'; beam.style.height = H + 'px'; beam.style.left = lx - R + 'px'; beam.style.top = ly - H / 2 + 'px';
+    beam.style.transform = 'rotate(' + th + 'deg)';
+    words.forEach((w, i) => {
+      const lit = w.querySelector('[data-lit]'); if (!lit) return;
+      let k = Math.max(0, 1 - Math.abs(wrap(th - angs[i])) / 6.5); k = k * k * (3 - 2 * k);
+      // Solo se iluminan las palabras que el haz alcanza
+      k *= Math.max(0, Math.min(1, (R - dists[i]) / 80)) * Math.min(1, level + 0.2);
+      lit.style.opacity = k;
+    });
+  }
+
+  projMetrics() {
+    const sec = this.projRef.current; if (!sec) return null;
+    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - window.innerHeight;
+    return { r, total, p: Math.max(0, Math.min(1, -r.top / total)) };
+  }
+  projFrame() {
+    const m = this.projMetrics(); if (!m || m.r.top > window.innerHeight || m.r.bottom < 0) return;
+    const sec = this.projRef.current, n = 3, c = x => Math.max(0, Math.min(1, x));
+    const pos = Math.max(0, Math.min(n - 1, m.p * (n - 1 + 0.6) - 0.3));
+    const seg = Math.min(n - 2, Math.floor(pos)), f = pos - seg;
+    let fe = c((f - 0.15) / 0.7); fe = fe * fe * (3 - 2 * fe);
+    sec.querySelectorAll('[data-layer]').forEach((el, i) => {
+      let ty = 100, sc = 1, sh = 0;
+      if (i < seg) { ty = 0; sc = 0.9; sh = 0.55; }
+      else if (i === seg) { ty = 0; sc = 1 - 0.1 * fe; sh = 0.55 * fe; }
+      else if (i === seg + 1) { ty = (1 - fe) * 104; }
+      el.style.transform = 'translateY(' + ty + '%) scale(' + sc + ')';
+      const s = el.querySelector('[data-shade]'); if (s) s.style.opacity = sh;
+    });
+    sec.querySelectorAll('[data-pbar]').forEach((el, i) => { el.style.transform = 'scaleX(' + (i === 0 ? 1 : c(seg + fe - (i - 1))) + ')'; });
+    const st = this.stageRef.current;
+    if (st) { const e = c((window.innerHeight - m.r.top) / window.innerHeight), ee = 1 - Math.pow(1 - e, 3); st.style.transform = 'scale(' + (0.86 + 0.14 * ee) + ')'; }
+    const idx = fe > 0.5 ? seg + 1 : seg;
+    if (idx !== this.state.projIdx) this.setState({ projIdx: idx });
+  }
+  goProject(i) {
+    const m = this.projMetrics(); if (!m) return;
+    const top = m.r.top + window.scrollY, p = (i + 0.3) / 2.6;
+    window.scrollTo({ top: top + Math.min(1, p) * m.total + (i === 0 ? 1 : 0), behavior: 'smooth' });
+  }
+
+  aboutFrame() {
+    const el = this.aboutRef.current; if (!el) return;
+    const r = el.getBoundingClientRect(), vh = window.innerHeight; if (r.top > vh || r.bottom < 0) return;
+    const prog = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const ws = el.querySelectorAll('[data-aw]'), N = ws.length;
+    ws.forEach((w, i) => { w.style.opacity = 0.16 + 0.84 * Math.max(0, Math.min(1, prog * (N + 2) - i)); });
+  }
+
+  renderVals() {
+    const { lang, theme, projIdx, tIdx } = this.state;
+    const t = Component.COPY[lang] || Component.COPY.es, dark = theme === 'dark';
+    const pad = n => (n < 10 ? '0' : '') + n;
+    // Logos: centrados con contain sobre su color de fondo; fotos: cover a sangre
+    const projects = t.projects.map((p, i) => ({
+      ...p, num: pad(i + 1), go: () => this.goProject(i),
+      boxStyle: { position: 'absolute', inset: 0, background: p.bg || 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: p.logo ? (p.pad || '10%') : 0, boxSizing: 'border-box' },
+      imgStyle: { width: '100%', height: '100%', objectFit: p.logo ? 'contain' : 'cover', display: 'block' }
+    }));
+    const tm = t.testimonials[tIdx];
+    const initials = tm.name.split(' ').map(s => s[0]).slice(0, 2).join('').toUpperCase();
+    const nT = t.testimonials.length;
+    // Vista previa de dispositivo: la misma página dentro de un iframe del ancho real, así responden los media queries y window.innerWidth
+    const inFrame = /[?&]ssframe=1/.test(location.search);
+    const device = inFrame ? 'desktop' : (this.props.device ?? 'desktop');
+    const D = { tablet: { w: 820, h: 1180, r: 28, label: 'Tablet · 820 × 1180' }, mobile: { w: 390, h: 844, r: 44, label: 'Móvil · 390 × 844' } }[device];
+    this.previewOn = !!D;
+    let deviceFitStyle = null, deviceShellStyle = null, deviceFrameSrc = '';
+    if (D) {
+      // Escala para que el dispositivo entre entero en la ventana (borde de 12px por lado)
+      const s = Math.min(1, (window.innerHeight - 96) / (D.h + 24), (window.innerWidth - 48) / (D.w + 24));
+      deviceFitStyle = { width: (D.w + 24) * s, height: (D.h + 24) * s, flex: 'none' };
+      deviceShellStyle = { width: D.w, height: D.h, border: '12px solid #0B1A2B', borderRadius: D.r, overflow: 'hidden', background: '#fff', transform: 'scale(' + s + ')', transformOrigin: '0 0', boxShadow: '0 40px 80px -30px rgba(0,0,0,.6)' };
+      const base = location.href.split('#')[0];
+      deviceFrameSrc = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'ssframe=1';
+    }
+    return {
+      t, lang, wide: this.state.wide, showIntro: this.state.showIntro,
+      devicePreview: !!D, deviceLabel: D ? D.label : '', deviceFitStyle, deviceShellStyle, deviceFrameSrc,
+      skipIntro: () => { const el = performance.now() - this.introT0; if (el < 2300) this.introT0 = performance.now() - 2300; },
+      setLang: l => { try { localStorage.setItem('ss-lang', l); } catch (e) {} this.setState({ lang: l }); },
+      toggleTheme: () => this.setState(s => {
+        this.appliedTheme = null; const th = s.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('ss-theme', th); } catch (e) {} return { theme: th }; }),
+      dark, light: !dark, themeLabel: dark ? t.day : t.night,
+      // La paleta oscura ya invierte los tokens base, así que botones y toggle usan su variante normal
+      logoTone: dark ? 'inverse' : 'default', langTone: 'default', primaryVariant: 'primary',
+      heroWords: t.heroTitle.split(' '), aboutWords: t.about.split(' '), pillars: t.pillars,
+      projects, proj: projects[projIdx], projTotal: pad(projects.length),
+      // Testimonios: 3 cards chicas, sin carrusel
+      testimonialCards: t.testimonials.slice(0, 3).map(x => ({ ...x, initials: x.name.split(' ').map(s => s[0]).slice(0, 2).join('').toUpperCase() })),
+      testimonial: { ...tm, initials }, tNum: pad(tIdx + 1), tTotal: pad(nT),
+      prevT: () => this.setState(s => ({ tIdx: (s.tIdx - 1 + nT) % nT })),
+      nextT: () => this.setState(s => ({ tIdx: (s.tIdx + 1) % nT })),
+      waHref: 'https://wa.me/' + t.waValue.replace(/\D/g, ''), mailHref: 'mailto:' + t.mailValue,
+      rootRef: this.rootRef, introRef: this.introRef, introBeamRef: this.introBeamRef, introMarkRef: this.introMarkRef,
+      introGlowRef: this.introGlowRef, introWordRef: this.introWordRef, heroRef: this.heroRef, heroBeamRef: this.heroBeamRef,
+      heroLampRef: this.heroLampRef, heroGlowRef: this.heroGlowRef, heroTitleRef: this.heroTitleRef, heroTextRef: this.heroTextRef, towerRef: this.towerRef,
+      projRef: this.projRef, stageRef: this.stageRef, projTextRef: this.projTextRef, aboutRef: this.aboutRef, quoteRef: this.quoteRef
+    };
+  }
+}
+</script>
+</body>
+</html>
