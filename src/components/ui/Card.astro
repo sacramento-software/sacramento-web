@@ -1,0 +1,11 @@
+---
+// Tarjeta interactiva (hover: sube 2px y cambia borde y sombra). padding en px.
+interface Props { padding?: number }
+const { padding = 24 } = Astro.props;
+---
+<div class="card" style={`padding:${padding}px`}><slot /></div>
+
+<style>
+  .card{display:flex;flex-direction:column;gap:12px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:var(--radius-md);color:var(--text-body);box-shadow:var(--shadow-1);box-sizing:border-box;width:100%;transition:box-shadow var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard),border-color var(--dur-base)}
+  .card:hover{border-color:var(--teal-300);box-shadow:var(--shadow-2);transform:translateY(-2px)}
+</style>

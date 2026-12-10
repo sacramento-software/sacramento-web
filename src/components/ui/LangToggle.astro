@@ -1,0 +1,21 @@
+---
+// Selector ES/EN: enlaza entre las dos páginas estáticas (en lugar del estado de React del diseño).
+import { pathFor, type Lang } from '../../i18n';
+
+interface Props { current: Lang; label: string }
+const { current, label } = Astro.props;
+const langs: Lang[] = ['es', 'en'];
+---
+<div class="lang" role="group" aria-label={label}>
+  {langs.map((l) => (
+    <a href={pathFor(l)} hreflang={l} lang={l} class:list={['lang-btn', { on: current === l }]} aria-current={current === l ? 'true' : undefined} data-lang-link={l}>{l.toUpperCase()}</a>
+  ))}
+</div>
+
+<style>
+  .lang{display:inline-flex;padding:2px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+  .lang-btn{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--radius-pill);font:600 11px/1 var(--font-display);letter-spacing:.12em;text-decoration:none;background:transparent;color:var(--fg-3);transition:all var(--dur-fast)}
+  .lang-btn:hover{color:var(--fg-1)}
+  .lang-btn.on{background:var(--navy-800);color:var(--paper-100)}
+  .lang-btn.on:hover{color:var(--paper-100)}
+</style>

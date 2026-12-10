@@ -1,0 +1,27 @@
+---
+// Página completa: se reutiliza para / (es) y /en/ (en).
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import About from './About.astro';
+import Testimonials from './Testimonials.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+  <div class="page">
+    <Header lang={lang} />
+    <main id="inicio">
+      <About lang={lang} />
+      <Testimonials lang={lang} />
+      <Contact lang={lang} />
+    </main>
+    <Footer lang={lang} />
+  </div>
+  <script>
+    import '../scripts/theme';
+  </script>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'accent' | 'secondary' | 'link';
+  size?: 'sm' | 'md' | 'lg';
+  href: string;
+  iconRight?: 'arrow-right';
+}
+const { variant = 'primary', size = 'md', href, iconRight } = Astro.props;
+const iconSize = { sm: 16, md: 18, lg: 20 }[size];
+---
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`]}>
+  <slot />
+  {iconRight && <Icon name={iconRight} size={iconSize} />}
+</a>
+
+<style>
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-weight:600;line-height:1;letter-spacing:.01em;border:1px solid transparent;border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap;transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast),transform var(--dur-fast)}
+  .btn:active{transform:translateY(1px)}
+  .btn--sm{height:34px;padding:0 14px;font-size:14px}
+  .btn--md{height:42px;padding:0 18px;font-size:15px}
+  .btn--lg{height:52px;padding:0 24px;font-size:16px}
+  .btn--primary{background:var(--action-primary);color:var(--paper-100)}
+  .btn--primary:hover{background:var(--action-primary-hover);color:var(--paper-100)}
+  .btn--primary:active{background:var(--action-primary-press)}
+  .btn--accent{background:var(--action-accent);color:#fff}
+  .btn--accent:hover{background:var(--action-accent-hover);color:#fff}
+  .btn--accent:active{background:var(--action-accent-press)}
+  .btn--secondary{background:var(--surface-raised);color:var(--fg-1);border-color:var(--border-strong)}
+  .btn--secondary:hover{background:var(--paper-50);color:var(--fg-1)}
+  .btn--secondary:active{background:var(--paper-200)}
+  .btn--link{height:auto;padding:0;background:transparent;color:var(--teal-700);text-underline-offset:4px}
+  .btn--link:hover{color:var(--navy-800);text-decoration:underline}
+</style>

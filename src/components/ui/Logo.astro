@@ -1,0 +1,37 @@
+---
+// Logo horizontal: marca + wordmark.
+// tone="auto" sigue el tema (claro: normal; oscuro: invertido, como logoTone en design/index.html).
+// tone="inverse" siempre invertido (footer).
+import { Image } from 'astro:assets';
+import mark from '../../assets/logo-mark.png';
+
+interface Props { height: number; tone?: 'auto' | 'inverse' }
+const { height: h, tone = 'auto' } = Astro.props;
+---
+<span class:list={['logo', `logo--${tone}`]} style={`--h:${h}px;gap:${h * 0.24}px`}>
+  <span class="logo-mark">
+    <Image src={mark} alt="" height={h * 2} width={Math.round((h * 2 * 340) / 875)} format="webp" loading="eager" />
+  </span>
+  <span class="logo-text" style={`gap:${h * 0.1}px`}>
+    <span class="logo-name" style={`font-size:${Math.round(h * 0.4)}px`}>SACRAMENTO</span>
+    <span class="logo-sub" style={`font-size:${Math.round(h * 0.21)}px`}>SOFTWARE</span>
+  </span>
+</span>
+
+<style>
+  .logo{display:inline-flex;align-items:center}
+  .logo-mark{display:flex}
+  .logo-mark img{display:block;height:var(--h);width:auto}
+  .logo-text{display:flex;flex-direction:column}
+  .logo-name{font-family:var(--font-display);font-weight:700;line-height:1;letter-spacing:.06em;color:var(--navy-800)}
+  .logo-sub{font-family:var(--font-display);font-weight:600;line-height:1;letter-spacing:.42em;color:var(--teal-700)}
+  /* Versión invertida: la marca (azul oscuro) va sobre una placa de papel */
+  .logo--inverse .logo-mark,
+  :global(html[data-theme="dark"]) .logo--auto .logo-mark{background:#F4F2ED;border-radius:6px;padding:3px 4px}
+  .logo--inverse .logo-mark img,
+  :global(html[data-theme="dark"]) .logo--auto .logo-mark img{height:calc(var(--h) - 6px)}
+  .logo--inverse .logo-name,
+  :global(html[data-theme="dark"]) .logo--auto .logo-name{color:#F4F2ED}
+  .logo--inverse .logo-sub,
+  :global(html[data-theme="dark"]) .logo--auto .logo-sub{color:var(--teal-300)}
+</style>

@@ -1,0 +1,22 @@
+---
+import Logo from './ui/Logo.astro';
+import { getCopy, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const t = getCopy(Astro.props.lang);
+---
+<footer>
+  <div class="inner">
+    <span class="logo-wrap"><Logo height={34} tone="inverse" /></span>
+    <span class="slogan">{t.slogan}</span>
+    <span class="rights">{t.rights}</span>
+  </div>
+</footer>
+
+<style>
+  footer{background:#182F43}
+  .inner{max-width:1200px;margin:0 auto;padding:40px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .logo-wrap{display:flex}
+  .slogan{font:600 11px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:#9CC3CC}
+  .rights{font:400 14px/1.4 var(--font-body);color:#9AAEC0}
+</style>

@@ -1,0 +1,45 @@
+---
+import Icon from './ui/Icon.astro';
+import { getCopy, type Lang } from '../i18n';
+
+const t = getCopy(Astro.props.lang as Lang);
+const initials = (name: string) => name.split(' ').map((s) => s[0]).slice(0, 2).join('').toUpperCase();
+---
+<section id="testimonios" aria-labelledby="test-title">
+  <div class="container wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">{t.testEyebrow}</span>
+      <h2 id="test-title" class="h2">{t.testTitle}</h2>
+    </div>
+    <div class="grid">
+      {t.testimonials.slice(0, 3).map((q) => (
+        <figure data-reveal>
+          <span class="quote-icon"><Icon name="quote" size={22} /></span>
+          <blockquote>{q.quote}</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">{initials(q.name)}</span>
+            <span class="who">
+              <span class="name">{q.name}</span>
+              <span class="company">{q.company}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section{padding:clamp(96px,14vh,150px) 0;background:var(--surface-sand);transition:background-color .4s}
+  .wrap{display:flex;flex-direction:column;gap:40px}
+  .head{display:flex;flex-direction:column;gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+  figure{margin:0;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px;transition:background-color .4s}
+  .quote-icon{color:var(--fg-accent);display:flex}
+  blockquote{margin:0;flex:1;font:500 17px/1.55 var(--font-body);color:var(--fg-1);text-wrap:pretty}
+  figcaption{display:flex;align-items:center;gap:12px}
+  .avatar{width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface-inverse);color:#F4F2ED;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--font-display);letter-spacing:.04em}
+  .who{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .name{font:600 15px/1.2 var(--font-display);color:var(--fg-1)}
+  .company{font:400 14px/1.3 var(--font-body);color:var(--fg-3)}
+</style>

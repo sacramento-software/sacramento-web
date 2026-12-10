@@ -1,0 +1,47 @@
+---
+import Logo from './ui/Logo.astro';
+import Button from './ui/Button.astro';
+import LangToggle from './ui/LangToggle.astro';
+import ThemeToggle from './ui/ThemeToggle.astro';
+import type { Lang } from '../i18n';
+import { getCopy } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const links = [
+  { href: '#proyectos', label: t.nav.projects },
+  { href: '#nosotros', label: t.nav.about },
+  { href: '#testimonios', label: t.nav.testimonials },
+  { href: '#contacto', label: t.nav.contact },
+];
+---
+<header class="site-header">
+  <div class="inner">
+    <a href="#inicio" class="brand" aria-label="Sacramento Software"><Logo height={38} /></a>
+    <div class="right">
+      <nav class="nav" aria-label={t.navLabel}>
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="tools">
+        <LangToggle current={lang} label={t.langLabel} />
+        <ThemeToggle night={t.night} day={t.day} />
+        <span class="cta"><Button variant="accent" size="sm" href="#contacto">{t.nav.cta}</Button></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:var(--ss-header,rgba(244,242,237,.86));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border-subtle);transition:background-color .4s}
+  .inner{max-width:1200px;height:100%;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;text-decoration:none}
+  .right{display:flex;align-items:center;gap:28px}
+  .nav{display:none;align-items:center;gap:28px}
+  .nav a{font:500 15px/1 var(--font-body);color:var(--fg-2);text-decoration:none;transition:color .12s}
+  .nav a:hover{color:var(--fg-1)}
+  .tools{display:flex;align-items:center;gap:10px}
+  .cta{display:none}
+  /* El diseño muestra nav y CTA solo desde 960px (estado "wide") */
+  @media (min-width:960px){.nav{display:flex}.cta{display:inline-flex}}
+</style>
