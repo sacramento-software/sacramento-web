@@ -1,0 +1,28 @@
+@import './tokens/fonts.css';
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/base.css';
+@import './themes.css';
+
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface-page);transition:background-color .4s}
+::selection{background:#DFCEB2;color:#182F43}
+a{color:var(--text-link)}
+a:hover{color:var(--text-link-hover)}
+/* Foco visible: el anillo del sistema de diseño + un contorno sólido para cumplir contraste de componentes (WCAG 2.4.7 / 1.4.11) */
+:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+
+.page{min-height:100vh;background:var(--surface-page);color:var(--fg-2);font-family:var(--font-body);transition:background-color .4s cubic-bezier(.2,0,.2,1),color .4s;overflow-x:clip}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.eyebrow{display:block;font:600 12px/1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)}
+.h2{margin:0;font:600 clamp(30px,3.8vw,52px)/1.08 var(--font-display);letter-spacing:-0.015em;color:var(--fg-1)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Intro: solo se muestra si el script del <head> activó html.intro-on (primera visita, sin reduced-motion) */
+html.intro-on{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important}
+}

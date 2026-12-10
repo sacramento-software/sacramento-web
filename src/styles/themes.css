@@ -1,0 +1,20 @@
+/* Tokens por modo. Fuente: Component.LIGHT y Component.DARK de design/index.html.
+   El modo claro es el de :root; el oscuro se activa con <html data-theme="dark"> (script inline del <head>). */
+:root{
+  color-scheme:light;
+  --surface-page:#EAF2F8; --ss-header:rgba(219,231,241,.9); --fg-3:#5B6773; --ss-beam:rgba(180,150,104,.72);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --surface-page:#0B1A2B; --surface-sand:#12263A; --surface-raised:#182F43; --surface-sunken:#12263A;
+  --surface-inverse:#286473; --surface-card:#182F43; --surface-inverse-deep:#0B1A2B;
+  --text-heading:#F4F2ED; --text-muted:#8A9DB0; --text-link:#9CC3CC; --text-link-hover:#F4F2ED;
+  --paper-0:#182F43; --paper-50:#23405A; --paper-100:#0B1A2B; --paper-200:#12263A; --paper-300:rgba(244,242,237,.14); --paper-400:rgba(244,242,237,.26);
+  --border-focus:#9CC3CC; --sand-100:#12263A; --sand-200:rgba(244,242,237,.14); --teal-100:rgba(156,195,204,.14); --teal-700:#7FB3C0; --teal-800:#9CC3CC;
+  --action-accent:#286473; --action-accent-hover:#33778A; --action-accent-press:#18505D;
+  --navy-800:#F4F2ED; --navy-700:#E3E9EF; --navy-900:#FFFFFF;
+  --fg-1:#F4F2ED; --fg-2:#9AAEC0; --fg-3:#8A9DB0; --text-body:#9AAEC0; --fg-accent:#9CC3CC;
+  --border-subtle:rgba(244,242,237,.08); --border-default:rgba(244,242,237,.12); --border-strong:rgba(244,242,237,.24);
+  --ss-header:rgba(11,26,43,.82); --ss-beam:rgba(223,206,178,.36); --ss-lit:#DFCEB2;
+  --ss-tile:rgba(156,195,204,.12); --ss-panel:#12263A; --ss-halo:1;
+}

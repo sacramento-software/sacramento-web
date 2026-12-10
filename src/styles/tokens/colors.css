@@ -1,0 +1,30 @@
+/* Sacramento Software — color tokens. Sampled from the supplied logo files. */
+:root{
+/* Navy — tower, wordmark */
+--navy-950:#0B1A2B;--navy-900:#12263A;--navy-800:#182F43;--navy-700:#23405A;--navy-600:#355672;--navy-500:#4F6F8B;--navy-300:#9AAEC0;--navy-100:#E3E9EF;
+/* Teal — the "S" ribbon, SOFTWARE */
+--teal-900:#0F3A44;--teal-800:#18505D;--teal-700:#286473;--teal-600:#33778A;--teal-500:#4A8E9E;--teal-300:#9CC3CC;--teal-100:#E1EEF0;
+--teal-bright:#0197B3; /* vivid logo variant — accents on navy only */
+/* Arena / sand — the light beams */
+--sand-700:#7D6440;--sand-500:#C9B08A;--sand-400:#DFCEB2;--sand-200:#EDE3D2;--sand-100:#F5EFE4;
+/* Oro — sober antique gold, tertiary. Premium details only: rules, small marks, highlights on navy */
+--gold-900:#3D3220;--gold-800:#5A4A2E;--gold-700:#776241;--gold-600:#907751;--gold-500:#A98D5C;--gold-400:#BFA77E;--gold-300:#D4C3A3;--gold-100:#F1EBDF;
+/* Papel — warm paper neutrals */
+--paper-0:#FFFFFF;--paper-50:#FAF8F4;--paper-100:#F4F2ED;--paper-200:#ECE8E0;--paper-300:#DDD7CC;--paper-400:#C4BDB0;
+/* Semantic status */
+--green-700:#2E6E52;--green-100:#E2EFE8;--amber-700:#94621A;--amber-100:#F6ECD8;--red-700:#A63A33;--red-100:#F6E3E0;
+
+/* ---- Semantic aliases ---- */
+--fg-1:var(--navy-800);--fg-2:#4A5B6B;--fg-3:#66727E;--fg-inverse:var(--paper-100);--fg-inverse-2:var(--navy-300);
+--fg-accent:var(--teal-700);--fg-sand:var(--sand-700);--fg-gold:var(--gold-700);--fg-gold-inverse:var(--gold-400);
+--text-heading:var(--fg-1);--text-body:var(--fg-2);--text-muted:var(--fg-3);--text-link:var(--teal-700);--text-link-hover:var(--navy-800);
+--surface-page:var(--paper-100);--surface-card:var(--paper-50);--surface-raised:var(--paper-0);--surface-sunken:var(--paper-200);
+--surface-inverse:var(--navy-800);--surface-inverse-deep:var(--navy-950);--surface-accent:var(--teal-700);--surface-sand:var(--sand-100);--surface-gold:var(--gold-100);
+--border-subtle:var(--paper-200);--border-default:var(--paper-300);--border-strong:var(--paper-400);--border-focus:var(--teal-600);--border-inverse:rgba(244,242,237,.14);--border-gold:var(--gold-500);
+--action-primary:var(--navy-800);--action-primary-hover:var(--navy-700);--action-primary-press:var(--navy-900);
+--action-accent:var(--teal-700);--action-accent-hover:var(--teal-800);--action-accent-press:var(--teal-900);
+--action-tertiary:var(--gold-600);--action-tertiary-hover:var(--gold-700);--action-tertiary-press:var(--gold-800);
+--status-success:var(--green-700);--status-success-bg:var(--green-100);--status-warning:var(--amber-700);--status-warning-bg:var(--amber-100);
+--status-danger:var(--red-700);--status-danger-bg:var(--red-100);--status-info:var(--teal-700);--status-info-bg:var(--teal-100);
+--focus-ring:0 0 0 3px rgba(51,119,138,.35);
+}

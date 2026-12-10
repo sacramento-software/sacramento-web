@@ -1,0 +1,67 @@
+---
+// Layout base: <head> con SEO, hreflang, preload de fuentes y el script anti-parpadeo del tema.
+import '../styles/global.css';
+import montserratUrl from '../assets/fonts/Montserrat-JTUSjIg1_i.woff2?url';
+import sourceSansUrl from '../assets/fonts/SourceSans3-nwpStKy2OA.woff2?url';
+import { getCopy, pathFor, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const site = Astro.site!;
+const url = new URL(pathFor(lang), site).href;
+const ogImage = new URL('/og-image.png', site).href;
+const alternates = [
+  { hreflang: 'es', href: new URL(pathFor('es'), site).href },
+  { hreflang: 'en', href: new URL(pathFor('en'), site).href },
+  { hreflang: 'x-default', href: new URL(pathFor('es'), site).href },
+];
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={url} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sacramento Software" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_UY'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#EAF2F8" />
+
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSansUrl} as="font" type="font/woff2" crossorigin />
+
+    <!-- Antes del primer render: tema guardado (sin parpadeo) e intro solo en la primera visita sin reduced-motion -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        if (get('ss-theme') === 'dark') d.setAttribute('data-theme', 'dark');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !get('ss-intro-seen')) d.classList.add('intro-on');
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

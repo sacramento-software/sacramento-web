@@ -1,0 +1,58 @@
+// Textos en inglés (fuente: Component.COPY.en de design/index.html)
+import type { Copy } from './es';
+
+export const en: Copy = {
+  lang: 'en',
+  htmlLang: 'en',
+  locale: 'en_US',
+  meta: {
+    title: 'Sacramento Software — Solutions that guide your business',
+    description:
+      'Custom management systems and artificial intelligence for companies in Uruguay. Solutions that guide your business.',
+    ogAlt: 'Sacramento Software lighthouse',
+  },
+  skip: 'Skip intro',
+  navLabel: 'Main',
+  langLabel: 'Idioma / Language',
+  nav: { projects: 'Projects', about: 'About', testimonials: 'Testimonials', contact: 'Contact', cta: 'Write to us' },
+  night: 'Switch to night mode',
+  day: 'Switch to day mode',
+  heroEyebrow: 'Management systems · Artificial intelligence',
+  heroTitle: 'Custom systems and artificial intelligence',
+  slogan: 'Solutions that guide your business.',
+  heroLead: 'We build the system your company needs and connect it with AI so your team works with more order.',
+  heroCta1: 'See projects',
+  heroCta2: 'Write to us',
+  heroImgAlt: 'Sacramento Software lighthouse',
+  projEyebrow: 'Projects',
+  projTitle: 'Systems already up and running.',
+  projCta: 'I want a system like this',
+  projects: [
+    { name: 'Café Costura', sector: 'Hospitality', kind: 'Management system for a café', desc: 'Sales, stock and orders in one place, so the team serves customers without loose spreadsheets.', tags: ['Point of sale', 'Stock', 'Reports'] },
+    { name: 'Parking System', sector: 'Mobility', kind: 'Parking control', desc: 'Entry and exit logging, time-based rates and daily cash closing.', tags: ['Entries and exits', 'Rates', 'Daily cash'] },
+    { name: 'Uruguayan Canoe Federation', sector: 'Sports', kind: 'Federation management system', desc: 'Athlete and club registry, licenses and competitions, managed from a single system.', tags: ['Athletes and clubs', 'Licenses', 'Competitions'] },
+  ],
+  aboutEyebrow: 'About us',
+  about: 'We design custom management systems and implement artificial intelligence in companies.',
+  pillars: [
+    { icon: 'layout-dashboard', title: 'Custom systems', text: 'ERP, CRM and internal tools built around the way you work.' },
+    { icon: 'bot', title: 'Artificial intelligence', text: 'Agents and automations that take care of repetitive tasks.' },
+    { icon: 'plug-zap', title: 'Integrations', text: 'We make your systems talk to each other, with no duplicate data entry.' },
+    { icon: 'handshake', title: 'Ongoing support', text: 'We stay with you after delivery, with support and improvements.' },
+  ],
+  testEyebrow: 'Testimonials',
+  testTitle: 'What our clients say.',
+  testimonials: [
+    { quote: 'Today we know what sells and what needs restocking without opening a single spreadsheet.', name: 'Full Name', company: 'Café Costura' },
+    { quote: 'Closing the till went from a daily headache to a few minutes of work.', name: 'Full Name', company: 'Parking System' },
+    { quote: 'Athletes, clubs and competitions are now organized in one place.', name: 'Full Name', company: 'Uruguayan Canoe Federation' },
+  ],
+  contactEyebrow: 'Contact',
+  contactTitle: 'Tell us about your project.',
+  contactLead: 'Write to us on the channel you prefer and we will set up a first conversation.',
+  waValue: '+598 91 839 639',
+  waAction: 'Message on WhatsApp',
+  mailValue: 'info@sacramentosoftware.com',
+  mailAction: 'Send an email',
+  rights: '© 2026 Sacramento Software. All rights reserved.',
+};
