@@ -60,8 +60,11 @@ const words = t.heroTitle.split(' ');
   .lamp{position:absolute;left:51%;top:30.5%;width:0;height:0}
   .glow{position:absolute;left:51%;top:30.5%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.7) 16%,rgba(223,206,178,0) 58%);pointer-events:none}
 
-  /* En móvil el hero va sin faro: solo texto y botones */
-  @media (max-width:639px){.ss-hero-tower,.ss-hero-beam{display:none}}
+  /* En móvil el hero va sin faro: solo texto y botones. Sin faro, la franja de arena (su suelo) tampoco va */
+  @media (max-width:639px){
+    .ss-hero-tower,.ss-hero-beam,.sand-band{display:none}
+    .grid{padding-bottom:0}
+  }
 
   /* Entrada del hero (de heroEntrance): arranca cuando termina la intro, o al cargar si no hay intro */
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}

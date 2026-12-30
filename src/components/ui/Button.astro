@@ -5,12 +5,14 @@ interface Props {
   variant?: 'primary' | 'accent' | 'secondary' | 'link';
   size?: 'sm' | 'md' | 'lg';
   href: string;
-  iconRight?: 'arrow-right';
+  iconRight?: 'arrow-right' | 'arrow-up-right';
+  /** Abre en una pestaña nueva */
+  external?: boolean;
 }
-const { variant = 'primary', size = 'md', href, iconRight } = Astro.props;
+const { variant = 'primary', size = 'md', href, iconRight, external = false } = Astro.props;
 const iconSize = { sm: 16, md: 18, lg: 20 }[size];
 ---
-<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`]}>
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`]} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
   <slot />
   {iconRight && <Icon name={iconRight} size={iconSize} />}
 </a>

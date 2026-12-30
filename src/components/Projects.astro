@@ -1,5 +1,6 @@
 ---
 // Scroll fijo (sticky) con N proyectos (t.projects). La secuencia la maneja scripts/projects.ts.
+// En móvil (y pantallas muy bajas) no entra en el alto visible: pasa a lista vertical, sin sticky.
 import { Image } from 'astro:assets';
 import Tag from './ui/Tag.astro';
 import Button from './ui/Button.astro';
@@ -30,19 +31,19 @@ const total = pad(t.projects.length);
       <div class="body">
         <div class="texts" data-ptexts>
           {t.projects.map((p, i) => (
-            <article class="ptext" data-ptext data-active={i === 0 ? 'true' : 'false'}>
+            <article class="ptext" data-ptext data-active={i === 0 ? 'true' : 'false'} style={`--i:${i}`}>
               <span class="count">{pad(i + 1)} / {total} · {p.sector}</span>
               <h3>{p.name}</h3>
               <p class="kind">{p.kind}</p>
               <p class="desc">{p.desc}</p>
               <ul class="tags">{p.tags.map((tag) => <li><Tag>{tag}</Tag></li>)}</ul>
-              <div class="cta"><Button variant="link" href="#contacto" iconRight="arrow-right">{t.projCta}</Button></div>
+              <div class="cta"><Button variant="link" href="#contacto" iconRight="arrow-right">{t.projCta}</Button>{projectVisuals[i].url && <Button variant="link" href={projectVisuals[i].url} iconRight="arrow-up-right" external>{t.projVisit}</Button>}</div>
             </article>
           ))}
         </div>
         <div class="stage" data-stage>
           {t.projects.map((p, i) => (
-            <div class="layer" data-layer>
+            <div class="layer" data-layer style={`--i:${i}`}>
               <div class="box" style={`background:${projectVisuals[i].bg};padding:${projectVisuals[i].pad}`}>
                 <Image src={projectVisuals[i].img} alt={p.name} width={720} quality={82} format="webp" loading="lazy" decoding="async" />
               </div>
@@ -75,11 +76,25 @@ const total = pad(t.projects.length);
   .kind{margin:0;font:600 18px/1.35 var(--font-display);color:var(--fg-1)}
   .desc{margin:0;max-width:440px;font:400 17px/1.6 var(--font-body);color:var(--fg-2);text-wrap:pretty}
   .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .cta{margin-top:8px}
+  .cta{margin-top:8px;display:flex;flex-wrap:wrap;gap:14px 28px}
   .stage{position:relative;width:100%;max-width:540px;justify-self:center;height:clamp(220px,32vw,440px);max-height:48vh;border-radius:32px;overflow:hidden;background:var(--surface-sunken);box-shadow:0 40px 80px -40px rgba(11,26,43,.5);transform-origin:50% 60%}
   .layer{position:absolute;inset:0;border-radius:32px;overflow:hidden;will-change:transform;transform:translateY(100%)}
   .layer:first-child{transform:none}
   .box{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
   .box :global(img){width:100%;height:100%;object-fit:contain;display:block}
   .shade{position:absolute;inset:0;background:#0B1A2B;opacity:0}
+
+  /* Lista vertical: cada logo seguido de su texto. Misma condición que LIST_QUERY en scripts/projects.ts.
+     Con display:contents, textos y logos quedan como hijos directos de .body y se intercalan con order.
+     El !important anula el transform inline que deja la secuencia al girar el teléfono. */
+  @media (max-width:767px),(max-height:500px){
+    .projects{height:auto}
+    .sticky{position:static;height:auto;display:block;padding:96px 0 40px;overflow:visible}
+    .steps{display:none}
+    .body{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .texts,.stage{display:contents}
+    .layer{position:relative;inset:auto;order:calc(var(--i) * 2);width:100%;max-width:540px;height:clamp(220px,58vw,320px);transform:none !important;will-change:auto;box-shadow:0 24px 48px -32px rgba(11,26,43,.5)}
+    .shade{display:none}
+    .ptext,.ptext[data-active='false']{display:flex;order:calc(var(--i) * 2 + 1);min-height:0;margin:28px 0 56px}
+  }
 </style>

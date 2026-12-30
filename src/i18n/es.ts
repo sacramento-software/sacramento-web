@@ -26,9 +26,10 @@ export const es = {
   projEyebrow: 'Proyectos',
   projTitle: 'Sistemas que ya están en marcha.',
   projCta: 'Quiero un sistema así',
+  projVisit: 'Ver sistema',
   projects: [
     { name: 'Café Costura', sector: 'Gastronomía', kind: 'Sistema de gestión para cafetería', desc: 'Ventas, stock y pedidos en un mismo lugar, para que el equipo atienda sin planillas sueltas.', tags: ['Punto de venta', 'Stock', 'Reportes'] },
-    { name: 'Sistema de Parking', sector: 'Movilidad', kind: 'Control de estacionamiento', desc: 'Registro de ingresos y salidas, tarifas por tiempo y cierre de caja diario.', tags: ['Ingresos y salidas', 'Tarifas', 'Caja diaria'] },
+    { name: 'Statio', sector: 'Movilidad', kind: 'Control de estacionamiento', desc: 'Registro de ingresos y salidas, tarifas por tiempo y cierre de caja diario.', tags: ['Ingresos y salidas', 'Tarifas', 'Caja diaria'] },
     { name: 'Federación Uruguaya de Canotaje', sector: 'Deporte', kind: 'Sistema de gestión federativa', desc: 'Padrón de atletas y clubes, licencias y competencias, administrados desde un solo sistema.', tags: ['Atletas y clubes', 'Licencias', 'Competencias'] },
     { name: 'Fabbro Solutions', sector: 'Negocios', kind: 'Sitio web institucional', desc: 'Una página web donde Fabbro publica sus resultados y se da a conocer.', tags: ['Resultados', 'Presencia online', 'Sitio web'] },
   ],
@@ -44,7 +45,7 @@ export const es = {
   testTitle: 'Lo que dicen nuestros clientes.',
   testimonials: [
     { quote: 'Hoy sabemos qué se vende y qué falta reponer sin abrir una sola planilla.', name: 'Nombre Apellido', company: 'Café Costura' },
-    { quote: 'El cierre de caja pasó de ser un problema diario a un trámite de minutos.', name: 'Nombre Apellido', company: 'Sistema de Parking' },
+    { quote: 'El cierre de caja pasó de ser un problema diario a un trámite de minutos.', name: 'Nombre Apellido', company: 'Statio' },
     { quote: 'Tenemos atletas, clubes y competencias ordenados en un mismo lugar.', name: 'Nombre Apellido', company: 'Federación Uruguaya de Canotaje' },
   ],
   contactEyebrow: 'Contacto',

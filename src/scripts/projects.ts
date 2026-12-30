@@ -8,6 +8,9 @@ const stage = section?.querySelector<HTMLElement>('[data-stage]') ?? null;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const n = layers.length;
 let activeIdx = 0;
+// En móvil la sección es una lista normal (misma condición que el @media de Projects.astro): no hay secuencia
+const LIST_QUERY = '(max-width:767px),(max-height:500px)';
+const listMode = matchMedia(LIST_QUERY);
 // Solo se recalcula cuando hubo scroll o resize (antes del primer frame se fuerza uno)
 let dirty = true;
 window.addEventListener('scroll', () => { dirty = true; }, { passive: true });
@@ -33,7 +36,7 @@ function setActive(idx: number): void {
 }
 
 export function projectsFrame(): void {
-  if (!dirty) return;
+  if (!dirty || listMode.matches) return;
   dirty = false;
   const m = metrics();
   if (!m || m.r.top > window.innerHeight || m.r.bottom < 0) return;
