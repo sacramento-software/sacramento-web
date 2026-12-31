@@ -60,10 +60,20 @@ const words = t.heroTitle.split(' ');
   .lamp{position:absolute;left:51%;top:30.5%;width:0;height:0}
   .glow{position:absolute;left:51%;top:30.5%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.7) 16%,rgba(223,206,178,0) 58%);pointer-events:none}
 
-  /* En móvil el hero va sin faro: solo texto y botones. Sin faro, la franja de arena (su suelo) tampoco va */
+  /* En móvil el faro va abajo a la derecha, junto a los botones apilados; el haz alumbra el título hacia arriba.
+     Va sin franja de arena: la base se desvanece en el fondo para que no parezca cortada.
+     El padding inferior del texto reserva el alto del faro que sobresale por debajo de los botones. */
   @media (max-width:639px){
-    .ss-hero-tower,.ss-hero-beam,.sand-band{display:none}
-    .grid{padding-bottom:0}
+    .hero{--tower-h:clamp(290px,44svh,390px);min-height:100svh}
+    .sand-band{display:none}
+    .grid{padding-bottom:0;align-items:start}
+    .text{align-self:start;padding:32px 0 calc(var(--tower-h) - 136px)}
+    .slogan{margin-top:22px}
+    .lead{margin-top:14px;font-size:17px;line-height:1.55}
+    .ctas{margin-top:28px;flex-direction:column;align-items:flex-start}
+    .ss-hero-tower{position:absolute;right:14px;bottom:0;padding:0;z-index:-1;pointer-events:none}
+    .tower{height:var(--tower-h)}
+    .tower :global(img){-webkit-mask-image:linear-gradient(#000 58%,transparent 97%);mask-image:linear-gradient(#000 58%,transparent 97%)}
   }
 
   /* Entrada del hero (de heroEntrance): arranca cuando termina la intro, o al cargar si no hay intro */

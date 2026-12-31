@@ -36,7 +36,8 @@ Reimplementa el diseño aprobado de `design/` (página con runtime React/Babel q
 - Los textos de `span` del diseño no llevan `text-wrap: pretty/balance`; los `p` y `h1-h4` sí (viene de `base.css`). Si usas `p`/`h3` donde el diseño tenía `span`, fuerza `text-wrap: wrap`.
 - Rendimiento: el haz del faro y la intro se posicionan con `transform` (no `left/top`) y escriben estilos con `setStyle` (sin repetir valores) para no forzar layout en cada frame.
 - `prefers-reduced-motion`: sin intro, sin entrada/reveal, haz estático sin seguir al mouse, sin `scroll-behavior: smooth`.
-- Faro y haz ocultos bajo 640 px; el seguimiento del puntero ignora touch.
+- Faro en móvil (< 640 px): abajo a la derecha, sin franja de arena y con la base desvanecida. El haz barre solo y sigue al dedo (eventos `touch*` passive, sin bloquear el scroll).
+- Proyectos en móvil (< 768 px): misma secuencia fija que en desktop, compacta; el título se va con el scroll (`top` negativo del sticky, que lee `projects.ts`). La lista vertical queda solo para pantallas muy bajas: la decide `projects.ts` (atributo `data-list`) midiendo `100svh`. No usar `innerHeight` ni `@media` por alto: cambian al esconderse la barra del navegador y la sección salta.
 
 ## Verificación
 Comparar contra `design/` (`npm run design` en :3000 y `npm run preview` en :4321) a 1366, 820 y 390 px; Lighthouse móvil sobre `dist/`.

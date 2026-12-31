@@ -1,8 +1,11 @@
 // Haz del faro del hero: puerto 1:1 de heroFrame y del seguimiento del puntero de design/index.html.
-// Gira solo (barrido) y sigue al mouse (no en touch). Bajo 640px el faro está oculto y no se calcula nada.
+// Gira solo (barrido) y sigue al mouse o al dedo. Bajo 640px el haz tiene largo y desenfoque fijos (más liviano).
 import { setStyle, n3 } from './dom';
 
 const BEAM_SPEED_S = 7; // beamSpeed del diseño
+const FOLLOW_MS = 2500; // cuánto sigue apuntando al último punto antes de volver al barrido
+const TOUCH_RELEASE_MS = 900; // ídem, al soltar el dedo
+const small = matchMedia('(max-width:639px)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -24,6 +27,16 @@ if (!reduce) {
     if (e.pointerType !== 'touch') pointer = { x: e.clientX, y: e.clientY, t: performance.now() };
   }, { passive: true });
   document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) pointer = null; });
+  // Dedo: eventos touch (no pointer) porque siguen llegando mientras la página se desplaza; passive no frena el scroll
+  const onTouch = (e: TouchEvent) => {
+    const f = e.touches[0];
+    if (f) pointer = { x: f.clientX, y: f.clientY, t: performance.now() };
+  };
+  const onRelease = () => { if (pointer) pointer.t = performance.now() - FOLLOW_MS + TOUCH_RELEASE_MS; };
+  window.addEventListener('touchstart', onTouch, { passive: true });
+  window.addEventListener('touchmove', onTouch, { passive: true });
+  window.addEventListener('touchend', onRelease, { passive: true });
+  window.addEventListener('touchcancel', onRelease, { passive: true });
 }
 
 /** Reinicia la fase del barrido (se llama al terminar la intro) */
@@ -34,7 +47,7 @@ const rad2deg = 180 / Math.PI;
 
 export function heroFrame(now: number): void {
   if (!hero || !lamp || !beam || !words.length) return;
-  if (window.innerWidth < 640) return;
+  const mobile = small.matches;
   const hr = hero.getBoundingClientRect();
   if (hr.bottom < 0) return;
   const lr = lamp.getBoundingClientRect();
@@ -52,7 +65,7 @@ export function heroFrame(now: number): void {
   const tt = reduce ? 0 : now - t0;
   const sweep = mid + amp * Math.cos((2 * Math.PI * tt) / period);
   const ptr = pointer;
-  const follow = !!ptr && now - ptr.t < 2500 && ptr.y < hr.bottom;
+  const follow = !!ptr && now - ptr.t < FOLLOW_MS && ptr.y < hr.bottom;
   let target = sweep, dist = 0;
   if (follow && ptr) {
     const px = ptr.x - hr.left, py = ptr.y - hr.top;
@@ -68,10 +81,11 @@ export function heroFrame(now: number): void {
   const Rfull = Math.max(700, lx + 120), b = beamBoost;
   if (follow) beamReach = dist;
   const reach = Math.max(60, beamReach || Rfull);
-  const R = Rfull + (reach - Rfull) * b;
+  // En móvil el largo no cambia: redimensionar un elemento desenfocado en cada frame es caro
+  const R = mobile ? Rfull : Rfull + (reach - Rfull) * b;
   const H = 2 * R * Math.tan(((7 - 1.5 * b) * Math.PI) / 180);
   // Intensidad: más lejos el puntero = haz más intenso; cerca = tenue
-  let far = Math.max(0, Math.min(1, (reach - 60) / 640));
+  let far = Math.max(0, Math.min(1, (reach - 60) / (mobile ? 320 : 640)));
   far = far * far * (3 - 2 * far);
   // level: 1 = barrido normal; siguiendo va de 0.1 (puntero pegado al faro) a 1 (lejos)
   const level = 1 + ((0.1 + 0.9 * far) - 1) * b;
@@ -79,7 +93,7 @@ export function heroFrame(now: number): void {
   // En modo claro no se aclara al seguir el mouse: un haz más brillante se pierde contra el fondo celeste
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const boostLight = dark ? 0.7 * far * b : 0;
-  setStyle(beam, 'filter', `blur(${n3(5 - 2 * b)}px) brightness(${n3(1 + boostLight)})`);
+  setStyle(beam, 'filter', mobile ? 'blur(4px)' : `blur(${n3(5 - 2 * b)}px) brightness(${n3(1 + boostLight)})`);
   // La lámpara del faro también se atenúa cuando el puntero está cerca
   if (glow) setStyle(glow, 'opacity', n3(1 + ((0.25 + 0.75 * far) - 1) * b));
   setStyle(beam, 'width', n3(R, 1) + 'px'); setStyle(beam, 'height', n3(H, 1) + 'px');
