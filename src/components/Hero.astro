@@ -8,7 +8,6 @@ const t = getCopy(Astro.props.lang as Lang);
 const words = t.heroTitle.split(' ');
 ---
 <section id="inicio" class="hero" data-hero aria-labelledby="hero-title">
-  <div class="sand-band"></div>
   <div class="ss-hero-beam" data-hero-beam>
     <div class="beam-shape"></div>
   </div>
@@ -40,10 +39,9 @@ const words = t.heroTitle.split(' ');
 
 <style>
   .hero{position:relative;min-height:100vh;padding-top:72px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;contain:layout}
-  .sand-band{position:absolute;left:0;right:0;bottom:0;height:16vh;background:var(--surface-sand);border-top:1px solid var(--border-default);transition:background-color .4s}
   .ss-hero-beam{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:100% 50%;pointer-events:none;z-index:1;filter:blur(5px);will-change:transform}
   .beam-shape{position:absolute;inset:0;clip-path:polygon(0 0,100% 49.4%,100% 50.6%,0 100%);background:linear-gradient(270deg,var(--ss-beam,rgba(201,176,138,.62)) 0%,rgba(223,206,178,0) 100%)}
-  .grid{position:relative;z-index:2;flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px 16vh;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:end}
+  .grid{position:relative;z-index:2;flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:end}
   .text{align-self:center;padding:56px 0;display:flex;flex-direction:column;align-items:flex-start}
   .eyebrow-h{font:600 12px/1.4 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-accent)}
   h1{margin:22px 0 0;font:600 clamp(38px,6.2vw,88px)/1.04 var(--font-display);letter-spacing:-0.02em;color:var(--fg-1);display:flex;flex-wrap:wrap;column-gap:.24em;text-wrap:initial}
@@ -60,10 +58,37 @@ const words = t.heroTitle.split(' ');
   .lamp{position:absolute;left:51%;top:30.5%;width:0;height:0}
   .glow{position:absolute;left:51%;top:30.5%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,1) 0%,rgba(236,222,196,.7) 16%,rgba(223,206,178,0) 58%);pointer-events:none}
 
-  /* En móvil el hero va sin faro: solo texto y botones. Sin faro, la franja de arena (su suelo) tampoco va */
+  /* Desde 640px el hero mide el alto visible y todo escala junto, para que texto, botones y faro entren
+     siempre con la misma composición. --u es "1px del diseño" (título de 88px, bloque de texto de 655px de alto):
+     el menor valor entre lo que permite el ancho y lo que permite el alto sin encabezado ni aire.
+     El faro se apoya en el borde inferior; el margen negativo tapa el borde transparente de la imagen.
+     Los textos chicos y los botones tienen un mínimo legible. */
+  @media (min-width:640px){
+    .hero{--u:clamp(.45px,min(.0705vw,(90 * var(--vh) - 72px) / 655),1.35px);min-height:calc(100 * var(--vh))}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .text{padding:8px 0}
+    .eyebrow-h{font-size:clamp(12px,12 * var(--u),15px)}
+    h1{width:6.41em;margin-top:calc(22 * var(--u));font-size:calc(88 * var(--u))}
+    .slogan{margin-top:calc(30 * var(--u));font-size:max(17px,22 * var(--u))}
+    .lead{margin-top:calc(18 * var(--u));max-width:max(470px,470 * var(--u));font-size:max(15px,18 * var(--u))}
+    .ctas{margin-top:calc(36 * var(--u))}
+    .ctas :global(.btn){height:max(44px,52 * var(--u));padding:0 max(20px,24 * var(--u));font-size:max(15px,16 * var(--u))}
+    .tower{height:min(80 * var(--vh),90vw,960px);margin-bottom:-10px}
+  }
+
+  /* En móvil el faro va abajo a la derecha, junto a los botones apilados; el haz alumbra el título hacia arriba.
+     La base se desvanece en el fondo para que no parezca cortada.
+     El padding inferior del texto reserva el alto del faro que sobresale por debajo de los botones. */
   @media (max-width:639px){
-    .ss-hero-tower,.ss-hero-beam,.sand-band{display:none}
-    .grid{padding-bottom:0}
+    .hero{--tower-h:clamp(290px,44 * var(--vh),390px);min-height:calc(100 * var(--vh))}
+    .grid{align-items:start}
+    .text{align-self:start;padding:32px 0 calc(var(--tower-h) - 136px)}
+    .slogan{margin-top:22px}
+    .lead{margin-top:14px;font-size:17px;line-height:1.55}
+    .ctas{margin-top:28px;flex-direction:column;align-items:flex-start}
+    .ss-hero-tower{position:absolute;right:14px;bottom:0;padding:0;z-index:-1;pointer-events:none}
+    .tower{height:var(--tower-h)}
+    .tower :global(img){-webkit-mask-image:linear-gradient(#000 58%,transparent 97%);mask-image:linear-gradient(#000 58%,transparent 97%)}
   }
 
   /* Entrada del hero (de heroEntrance): arranca cuando termina la intro, o al cargar si no hay intro */

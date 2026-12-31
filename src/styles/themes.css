@@ -1,5 +1,8 @@
 /* Tokens por modo. Fuente: Component.LIGHT y Component.DARK de design/index.html.
    El modo claro es el de :root; el oscuro se activa con <html data-theme="dark"> (script inline del <head>). */
+/* --vh: 1 % del alto con la barra del navegador visible. Los navegadores sin svh usan vh. */
+:root{--vh:1vh}
+@supports (height:1svh){:root{--vh:1svh}}
 :root{
   color-scheme:light;
   --surface-page:#EAF2F8; --ss-header:rgba(219,231,241,.9); --fg-3:#5B6773; --ss-beam:rgba(180,150,104,.72);

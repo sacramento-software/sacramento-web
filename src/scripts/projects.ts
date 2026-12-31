@@ -4,23 +4,39 @@ const section = document.querySelector<HTMLElement>('[data-projects]');
 const layers = section ? Array.from(section.querySelectorAll<HTMLElement>('[data-layer]')) : [];
 const bars = section ? Array.from(section.querySelectorAll<HTMLElement>('[data-pbar]')) : [];
 const texts = section ? Array.from(section.querySelectorAll<HTMLElement>('[data-ptext]')) : [];
+const sticky = section?.querySelector<HTMLElement>('.sticky') ?? null;
 const stage = section?.querySelector<HTMLElement>('[data-stage]') ?? null;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const n = layers.length;
 let activeIdx = 0;
-// En móvil la sección es una lista normal (misma condición que el @media de Projects.astro): no hay secuencia
-const LIST_QUERY = '(max-width:767px),(max-height:500px)';
-const listMode = matchMedia(LIST_QUERY);
+// En pantallas muy bajas la sección es una lista normal, sin secuencia (estilos en Projects.astro, [data-list]).
+// Se decide con --vh (svh) y no con un @media: el alto del @media cambia cuando se esconde la barra del navegador
+// y la sección saltaría de un modo a otro en medio del scroll.
+let listMode = false;
+function updateMode(): void {
+  if (!section) return;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;top:0;width:0;height:calc(100 * var(--vh));visibility:hidden';
+  document.body.append(probe);
+  const h = probe.offsetHeight || window.innerHeight;
+  probe.remove();
+  listMode = h <= (window.innerWidth < 768 ? 539 : 500);
+  section.toggleAttribute('data-list', listMode);
+}
+updateMode();
 // Solo se recalcula cuando hubo scroll o resize (antes del primer frame se fuerza uno)
 let dirty = true;
 window.addEventListener('scroll', () => { dirty = true; }, { passive: true });
-window.addEventListener('resize', () => { dirty = true; });
+window.addEventListener('resize', () => { updateMode(); dirty = true; });
 
+// lead: scroll dentro de la sección antes de que quede fija (en móvil el título se va primero; en desktop es 0)
 function metrics() {
-  if (!section) return null;
+  if (!section || !sticky) return null;
   const r = section.getBoundingClientRect();
-  const total = section.offsetHeight - window.innerHeight;
-  return { r, total, p: Math.max(0, Math.min(1, -r.top / total)) };
+  const lead = Math.max(0, -parseFloat(getComputedStyle(sticky).top) || 0);
+  // Recorrido fijo real; no usa innerHeight, que cambia con la barra del navegador
+  const total = section.offsetHeight - sticky.offsetHeight;
+  return { r, lead, total, p: Math.max(0, Math.min(1, (-r.top - lead) / total)) };
 }
 
 // Cambia el texto visible con el mismo fade del diseño (520 ms)
@@ -36,7 +52,7 @@ function setActive(idx: number): void {
 }
 
 export function projectsFrame(): void {
-  if (!dirty || listMode.matches) return;
+  if (!dirty || listMode) return;
   dirty = false;
   const m = metrics();
   if (!m || m.r.top > window.innerHeight || m.r.bottom < 0) return;
@@ -66,7 +82,7 @@ export function projectsFrame(): void {
 function goProject(i: number): void {
   const m = metrics();
   if (!m) return;
-  const top = m.r.top + window.scrollY;
+  const top = m.r.top + window.scrollY + m.lead;
   const p = (i + 0.3) / (n - 1 + 0.6);
   window.scrollTo({ top: top + Math.min(1, p) * m.total + (i === 0 ? 1 : 0), behavior: reduce ? 'auto' : 'smooth' });
 }

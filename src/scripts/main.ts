@@ -1,6 +1,7 @@
 // Punto de entrada del cliente: un solo bucle rAF que reparte frames a intro, faro y proyectos.
 import './theme';
 import './reveal';
+import './quiz';
 import { initIntro, introFrame, introCovering } from './intro';
 import { heroFrame, resetBeamClock } from './lighthouse';
 import { projectsFrame } from './projects';
