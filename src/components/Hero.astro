@@ -64,7 +64,7 @@ const words = t.heroTitle.split(' ');
      Va sin franja de arena: la base se desvanece en el fondo para que no parezca cortada.
      El padding inferior del texto reserva el alto del faro que sobresale por debajo de los botones. */
   @media (max-width:639px){
-    .hero{--tower-h:clamp(290px,44svh,390px);min-height:100svh}
+    .hero{--tower-h:clamp(290px,44 * var(--vh),390px);min-height:calc(100 * var(--vh))}
     .sand-band{display:none}
     .grid{padding-bottom:0;align-items:start}
     .text{align-self:start;padding:32px 0 calc(var(--tower-h) - 136px)}

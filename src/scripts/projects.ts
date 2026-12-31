@@ -10,13 +10,13 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const n = layers.length;
 let activeIdx = 0;
 // En pantallas muy bajas la sección es una lista normal, sin secuencia (estilos en Projects.astro, [data-list]).
-// Se decide con 100svh y no con un @media: el alto del @media cambia cuando se esconde la barra del navegador
+// Se decide con --vh (svh) y no con un @media: el alto del @media cambia cuando se esconde la barra del navegador
 // y la sección saltaría de un modo a otro en medio del scroll.
 let listMode = false;
 function updateMode(): void {
   if (!section) return;
   const probe = document.createElement('div');
-  probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+  probe.style.cssText = 'position:absolute;top:0;width:0;height:calc(100 * var(--vh));visibility:hidden';
   document.body.append(probe);
   const h = probe.offsetHeight || window.innerHeight;
   probe.remove();

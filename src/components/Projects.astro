@@ -12,7 +12,7 @@ const t = getCopy(Astro.props.lang as Lang);
 const pad = (n: number) => (n < 10 ? '0' : '') + n;
 const total = pad(t.projects.length);
 ---
-<section id="proyectos" class="projects" data-projects aria-labelledby="proj-title" style={`--n:${t.projects.length}`}>
+<section id="proyectos" class="projects" data-projects data-list aria-labelledby="proj-title" style={`--n:${t.projects.length}`}>
   <div class="sticky">
     <div class="wrap">
       <div class="top">
@@ -56,6 +56,8 @@ const total = pad(t.projects.length);
     </div>
   </div>
 </section>
+{/* data-list viene en el HTML: sin JS se ve la lista con todos los proyectos. Con JS se quita antes de pintar y decide projects.ts. */}
+<script is:inline>document.querySelector('[data-projects]').removeAttribute('data-list')</script>
 
 <style>
   .projects{position:relative;height:calc((var(--n) + 0.6) * 100vh);background:var(--surface-page)}
@@ -86,27 +88,27 @@ const total = pad(t.projects.length);
   .shade{position:absolute;inset:0;background:#0B1A2B;opacity:0}
 
   /* Secuencia compacta. --head: alto del título, que se desplaza antes de fijarse; --pin: dónde queda fijo (bajo el header).
-     scripts/projects.ts lee el top resultante para saber cuándo empieza la secuencia. svh: no salta con la barra del navegador. */
+     scripts/projects.ts lee el top resultante para saber cuándo empieza la secuencia. --vh (themes.css): no salta con la barra del navegador. */
   @media (max-width:767px){
-    .projects{--head:190px;--pin:84px;height:calc((var(--n) + 0.6) * 100svh + var(--head) - var(--pin))}
-    .sticky{top:calc(var(--pin) - var(--head));height:calc(100svh + var(--head) - var(--pin));justify-content:flex-start;padding:0}
-    .wrap{gap:clamp(12px,2.1svh,14px)}
+    .projects{--head:190px;--pin:84px;height:calc((var(--n) + 0.6) * 100 * var(--vh) + var(--head) - var(--pin))}
+    .sticky{top:calc(var(--pin) - var(--head));height:calc(100 * var(--vh) + var(--head) - var(--pin));justify-content:flex-start;padding:0}
+    .wrap{gap:clamp(12px,2.1 * var(--vh),14px)}
     .top{display:block}
     .titles{height:var(--head);box-sizing:border-box;padding:56px 0 24px;justify-content:flex-end}
     .step{flex:1;gap:8px;padding:0}
     .track{width:100%}
-    .body{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,6svh - 22px,18px)}
-    /* Los tamaños dependen de svh, no de un @media por alto: así no cambian al esconderse la barra del navegador */
-    .stage{order:-1;max-width:none;height:clamp(110px,min(29svh,70svh - 272px),280px);max-height:none;border-radius:24px;box-shadow:0 24px 48px -32px rgba(11,26,43,.5)}
+    .body{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,6 * var(--vh) - 22px,18px)}
+    /* Los tamaños dependen de --vh, no de un @media por alto: así no cambian al esconderse la barra del navegador */
+    .stage{order:-1;max-width:none;height:clamp(110px,min(29 * var(--vh),70 * var(--vh) - 272px),280px);max-height:none;border-radius:24px;box-shadow:0 24px 48px -32px rgba(11,26,43,.5)}
     .layer{border-radius:24px}
-    .ptext{min-height:0;gap:clamp(7px,3svh - 10px,10px);justify-content:flex-start}
+    .ptext{min-height:0;gap:clamp(7px,3 * var(--vh) - 10px,10px);justify-content:flex-start}
     h3{font-size:clamp(24px,7vw,30px)}
     .kind{font-size:16px}
     .desc{font-size:16px;line-height:1.45}
     .tags{gap:6px}
     .cta{margin-top:4px;gap:8px 24px}
   }
-  /* Lista vertical (pantallas muy bajas): cada logo seguido de su texto. scripts/projects.ts pone data-list.
+  /* Lista vertical (pantallas muy bajas o sin JS): cada logo seguido de su texto. scripts/projects.ts pone data-list.
      Con display:contents, textos y logos quedan como hijos directos de .body y se intercalan con order.
      El !important anula el transform inline que deja la secuencia al girar el teléfono. */
   .projects[data-list]{height:auto}
