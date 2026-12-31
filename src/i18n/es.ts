@@ -50,7 +50,34 @@ export const es = {
   ],
   contactEyebrow: 'Contacto',
   contactTitle: 'Cuéntanos tu proyecto.',
-  contactLead: 'Escríbenos por el canal que prefieras y coordinamos una primera conversación.',
+  contactLead: 'Responde tres preguntas y te armamos el mensaje. Coordinamos una primera conversación.',
+  // Cuestionario: cada opción aporta una frase completa (text) al mensaje de WhatsApp; vacía = no agrega nada
+  quiz: {
+    greeting: 'Hola, les escribo desde la web.',
+    preview: 'Tu mensaje',
+    send: 'Enviar por WhatsApp',
+    direct: 'O escríbenos directo',
+    questions: [
+      { id: 'need', title: '¿Qué necesitas?', options: [
+        { label: 'Sistema a medida', text: 'Necesito un sistema a medida.' },
+        { label: 'Inteligencia artificial', text: 'Quiero sumar inteligencia artificial a mi empresa.' },
+        { label: 'Integrar sistemas', text: 'Necesito integrar los sistemas que ya uso.' },
+        { label: 'Sitio web', text: 'Necesito un sitio web.' },
+      ] },
+      { id: 'sector', title: '¿Cuál es tu rubro?', options: [
+        { label: 'Gastronomía', text: 'Mi rubro es gastronomía.' },
+        { label: 'Comercio', text: 'Mi rubro es comercio.' },
+        { label: 'Deporte', text: 'Mi rubro es deporte.' },
+        { label: 'Servicios', text: 'Mi rubro es servicios.' },
+        { label: 'Otro', text: '' },
+      ] },
+      { id: 'when', title: '¿Para cuándo?', options: [
+        { label: 'Lo antes posible', text: 'Quiero empezar lo antes posible.' },
+        { label: 'En los próximos meses', text: 'Quiero empezar en los próximos meses.' },
+        { label: 'Estoy explorando', text: 'Por ahora estoy explorando opciones.' },
+      ] },
+    ],
+  },
   waValue: '+598 91 839 639',
   waAction: 'Escribir por WhatsApp',
   mailValue: 'info@sacramentosoftware.com',
